@@ -48,10 +48,18 @@
   <div class="section-head"><h2>Як іде проєкт</h2></div>
   <ol class="steps"><li><h3>Обсяг</h3><p>Одна зустріч, щоб домовитися, що вважаємо успіхом і що не робимо.</p></li><li><h3>Прототип</h3><p>Робочий фрагмент за кілька днів, перевірений на реальних даних.</p></li><li><h3>Пілот</h3><p>Запуск для невеликої групи з вимірюванням результату.</p></li><li><h3>Продакшн</h3><p>Стабільна версія з моніторингом: передаємо вам або супроводжуємо.</p></li></ol>
 </div></section>
-<section class="section contact"><div class="wrap">
+<section class="section contact"><div class="wrap contact-grid"><div>
   <h2>Почнімо з короткої розмови</h2><p class="lead" style="margin-top:16px">Напишіть кілька рядків про задачу. Ми відповімо питаннями та орієнтовним планом.</p>
   <a class="mail" href="mailto:contact@blumixy.store">contact@blumixy.store</a>
-</div></section>
+</div><form class="cform" action="https://api.web3forms.com/submit" method="POST" data-w3f data-sending="Надсилаємо…" data-ok="Дякуємо! Повідомлення надіслано, ми відповімо на пошту." data-err="Не вдалося надіслати. Перевірте з’єднання й спробуйте ще раз або напишіть на contact@blumixy.store."><input type="hidden" name="access_key" value="c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"><input type="hidden" name="subject" value="blumixy.store: new message (services, uk)"><input type="hidden" name="from_name" value="blumixy.store"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="cf-services-n">Ваше ім’я</label><input id="cf-services-n" name="name" required autocomplete="name"><label for="cf-services-e">Email</label><input id="cf-services-e" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><label for="cf-services-m">Що хочете створити чи автоматизувати?</label><textarea id="cf-services-m" name="message" rows="5" required></textarea><button class="btn primary" type="submit">Надіслати</button><p class="note">Ваші дані використовуємо лише для відповіді.</p><p class="status" role="status" aria-live="polite"></p></form><script>
+document.querySelectorAll('form[data-w3f]').forEach(function(f){f.addEventListener('submit',async function(ev){
+  ev.preventDefault();var b=f.querySelector('button[type=submit]'),s=f.querySelector('.status'),t=b.textContent;
+  b.disabled=true;b.textContent=f.dataset.sending;s.textContent='';s.className='status';
+  try{var r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});var j=await r.json();
+    if(!j.success)throw 0;f.reset();s.textContent=f.dataset.ok;s.classList.add('ok');
+  }catch(e){s.textContent=f.dataset.err;s.classList.add('err');}
+  b.disabled=false;b.textContent=t;});});
+</script></div></section>
 
 </main>
 <footer class="site-foot">

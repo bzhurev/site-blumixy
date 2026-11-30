@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------- settings
 DOMAIN = "https://blumixy.store"
 EMAIL = "contact@blumixy.store"          # forwarded to Gmail via Cloudflare Email Routing
-FORM_ENDPOINT = ""                     # e.g. "https://formspree.io/f/abcd1234"; empty = mailto fallback
+WEB3FORMS_KEY = "c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"                     # Web3Forms access key; submissions go to the email it was created for. Empty = forms fall back to email links
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
 BUILD_DATE = date(2026, 11, 25)
@@ -295,6 +295,57 @@ def render_blocks(blocks: list) -> str:
     return out
 
 
+
+FORM_T = {
+    "en": dict(name="Your name", email="Email", msg="What do you want to build or automate?", send="Send message",
+               sending="Sending…", ok="Thanks! Your message is on its way. We’ll reply by email.",
+               err="The message didn’t go through. Check your connection and try again, or email us at {email}.",
+               note="We only use your details to reply to you."),
+    "uk": dict(name="Ваше ім’я", email="Email", msg="Що хочете створити чи автоматизувати?", send="Надіслати",
+               sending="Надсилаємо…", ok="Дякуємо! Повідомлення надіслано, ми відповімо на пошту.",
+               err="Не вдалося надіслати. Перевірте з’єднання й спробуйте ще раз або напишіть на {email}.",
+               note="Ваші дані використовуємо лише для відповіді."),
+}
+
+FORM_JS = """<script>
+document.querySelectorAll('form[data-w3f]').forEach(function(f){f.addEventListener('submit',async function(ev){
+  ev.preventDefault();var b=f.querySelector('button[type=submit]'),s=f.querySelector('.status'),t=b.textContent;
+  b.disabled=true;b.textContent=f.dataset.sending;s.textContent='';s.className='status';
+  try{var r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});var j=await r.json();
+    if(!j.success)throw 0;f.reset();s.textContent=f.dataset.ok;s.classList.add('ok');
+  }catch(e){s.textContent=f.dataset.err;s.classList.add('err');}
+  b.disabled=false;b.textContent=t;});});
+</script>"""
+
+
+def w3f_hidden(subject: str) -> str:
+    return (f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">'
+            f'<input type="hidden" name="subject" value="{e(subject)}">'
+            f'<input type="hidden" name="from_name" value="blumixy.store">'
+            '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
+
+
+def w3f_data(lang: str) -> str:
+    t = FORM_T[lang]
+    return (f'action="https://api.web3forms.com/submit" method="POST" data-w3f '
+            f'data-sending="{e(t["sending"])}" data-ok="{e(t["ok"])}" data-err="{e(t["err"].format(email=EMAIL))}"')
+
+
+def contact_form(lang: str, page_key: str) -> str:
+    """Contact form card. Without a Web3Forms key it falls back to the email link."""
+    if not WEB3FORMS_KEY:
+        return ""
+    t = FORM_T[lang]
+    fid = f"cf-{page_key}"
+    return (f'<form class="cform" {w3f_data(lang)}>'
+            f'{w3f_hidden(f"blumixy.store: new message ({page_key}, {lang})")}'
+            f'<label for="{fid}-n">{e(t["name"])}</label><input id="{fid}-n" name="name" required autocomplete="name">'
+            f'<label for="{fid}-e">{e(t["email"])}</label><input id="{fid}-e" name="email" type="email" required autocomplete="email" placeholder="you@example.com">'
+            f'<label for="{fid}-m">{e(t["msg"])}</label><textarea id="{fid}-m" name="message" rows="5" required></textarea>'
+            f'<button class="btn primary" type="submit">{e(t["send"])}</button>'
+            f'<p class="note">{e(t["note"])}</p><p class="status" role="status" aria-live="polite"></p></form>{FORM_JS}')
+
+
 def social_list() -> str:
     return '<ul class="social">' + "".join(
         f'<li><a href="{u}" rel="me noopener">{n}</a></li>' for n, u in SOCIAL) + "</ul>"
@@ -518,11 +569,14 @@ def home(lang: str) -> str:
 </section>
 
 <section class="section contact">
-  <div class="wrap">
-    <h2>{e(c["contact_h"])}</h2>
-    <p class="lead" style="margin-top:16px">{e(c["contact_p"])}</p>
-    <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
-    {social_list()}
+  <div class="wrap{' contact-grid' if WEB3FORMS_KEY else ''}">
+    <div>
+      <h2>{e(c["contact_h"])}</h2>
+      <p class="lead" style="margin-top:16px">{e(c["contact_p"])}</p>
+      <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      {social_list()}
+    </div>
+    {contact_form(lang, "home")}
   </div>
 </section>
 """
@@ -598,10 +652,10 @@ def services(lang: str) -> str:
   <div class="section-head"><h2>{e(c["how"])}</h2></div>
   <ol class="steps">{steps}</ol>
 </div></section>
-<section class="section contact"><div class="wrap">
+<section class="section contact"><div class="wrap{' contact-grid' if WEB3FORMS_KEY else ''}"><div>
   <h2>{e(c["cta_h"])}</h2><p class="lead" style="margin-top:16px">{e(c["cta_p"])}</p>
   <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
-</div></section>
+</div>{contact_form(lang, "services")}</div></section>
 """
     return page(lang, "services", url(lang, "services"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "services"))
 
@@ -713,12 +767,14 @@ def subscribe(lang: str) -> str:
                    label="Електронна пошта", btn="Підписатися",
                    note="Використовуємо вашу пошту лише для новин blumixy. Відписатися можна будь-коли, відповівши «стоп»."),
     }[lang]
-    if FORM_ENDPOINT:
-        form = (f'<form class="form" action="{FORM_ENDPOINT}" method="POST">'
+    if WEB3FORMS_KEY:
+        ok_sub = "You’re subscribed. We’ll write when there’s news." if lang == "en" else "Ви підписані. Напишемо, коли буде новина."
+        form = (f'<form class="form" {w3f_data(lang).replace(e(FORM_T[lang]["ok"]), e(ok_sub))}>'
+                f'{w3f_hidden(f"blumixy.store: new subscriber ({lang})")}'
                 f'<label for="em">{e(c["label"])}</label>'
                 f'<input id="em" type="email" name="email" required autocomplete="email" placeholder="you@example.com">'
-                f'<input type="hidden" name="_subject" value="blumixy — new subscriber ({lang})">'
-                f'<button class="btn primary" type="submit">{e(c["btn"])}</button><p class="note">{e(c["note"])}</p></form>')
+                f'<button class="btn primary" type="submit">{e(c["btn"])}</button><p class="note">{e(c["note"])}</p>'
+                f'<p class="status" role="status" aria-live="polite"></p></form>{FORM_JS}')
     else:  # no form backend yet: open the visitor's mail app with a ready message
         form = (f'<form class="form" action="mailto:{EMAIL}" method="GET">'
                 f'<input type="hidden" name="subject" value="Subscribe">'
@@ -737,7 +793,8 @@ LEGAL = {
         "en": ("Privacy policy", "How blumixy.store handles your data.", [
             ("What we collect", ["This website does not use cookies or ad trackers.",
                                  "We use Cloudflare Web Analytics to count visits. It does not use cookies and does not identify individual visitors.",
-                                 "If you email us or subscribe to updates, we keep your email address and the messages you send."]),
+                                 "If you email us or subscribe to updates, we keep your email address and the messages you send.",
+                                 "Messages from the contact and subscribe forms are delivered to our inbox by Web3Forms."]),
             ("How we use it", ["To reply to you and, if you subscribed, to send blumixy news.",
                                "We do not sell or share your data with third parties for marketing."]),
             ("Your choices", [f"Ask us to delete your messages or email address at any time: {EMAIL}."]),
@@ -745,7 +802,8 @@ LEGAL = {
         "uk": ("Політика конфіденційності", "Як blumixy.store поводиться з вашими даними.", [
             ("Що ми збираємо", ["Сайт не використовує cookie та рекламні трекери.",
                                 "Для підрахунку відвідувань ми використовуємо Cloudflare Web Analytics. Він не використовує cookie і не ідентифікує окремих відвідувачів.",
-                                "Якщо ви пишете нам або підписуєтеся на новини, ми зберігаємо вашу адресу та листи."]),
+                                "Якщо ви пишете нам або підписуєтеся на новини, ми зберігаємо вашу адресу та листи.",
+                                "Повідомлення з форм зворотного зв’язку та підписки доставляє нам сервіс Web3Forms."]),
             ("Як ми це використовуємо", ["Щоб відповісти вам, а якщо ви підписалися — щоб надсилати новини blumixy.",
                                          "Ми не продаємо і не передаємо ваші дані третім особам для маркетингу."]),
             ("Ваш вибір", [f"Ви можете будь-коли попросити видалити ваші листи чи адресу: {EMAIL}."]),
