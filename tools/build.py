@@ -28,6 +28,10 @@ SOCIAL = [
     ("X", "https://x.com/blumixyofficial"),
 ]
 
+import hashlib
+# changes whenever site.css changes, so browsers fetch the new styles right after a deploy
+CSS_VERSION = hashlib.sha1((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
+
 LANGS = ("en", "uk")
 PREFIX = {"en": "", "uk": "/uk"}
 LOCALE = {"en": "en_US", "uk": "uk_UA"}
@@ -419,7 +423,7 @@ def page(lang: str, key: str, path: str, title: str, desc: str, body: str,
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@blumixyofficial">
 <link rel="preload" href="/assets/fonts/unbounded-{'cyrillic' if lang == 'uk' else 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">
 {beacon}
 {ld}
 </head>
