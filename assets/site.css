@@ -289,3 +289,13 @@ button[disabled]{opacity:.6;cursor:wait}
   .site-head .brand{font-size:1.35rem}
   .site-head .brand svg{width:36px;height:36px}
 }
+
+/* footer: same brand gradient as the header, bigger mark */
+.site-foot{background:linear-gradient(100deg,#d9ddff 0%,#e7d8ff 55%,#ffe5b8 100%);border-top:1px solid #cdc8f3;padding:56px 0 36px}
+.site-foot .brand{gap:12px;font-size:1.65rem;letter-spacing:-.04em;color:var(--ink)}
+.site-foot .brand svg{width:44px;height:44px;filter:drop-shadow(0 6px 10px rgba(90,100,255,.28))}
+.site-foot .muted,.foot-grid a,.foot-note{color:#3f3d68}
+.foot-grid h2{color:var(--ink)}
+.foot-grid a:hover{color:var(--violet)}
+.foot-note{border-top:1px solid rgba(80,70,180,.18);padding-top:20px}
+@media (max-width:640px){.site-foot .brand{font-size:1.35rem}.site-foot .brand svg{width:36px;height:36px}}
