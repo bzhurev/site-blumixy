@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- settings
 DOMAIN = "https://blumixy.store"
-EMAIL = "contact@blumixy.org"          # change here if the mailbox moves
+EMAIL = "contact@blumixy.store"          # forwarded to Gmail via Cloudflare Email Routing
 FORM_ENDPOINT = ""                     # e.g. "https://formspree.io/f/abcd1234"; empty = mailto fallback
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
