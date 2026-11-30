@@ -42,7 +42,15 @@
 
 <section class="page-head"><div class="wrap">
   <h1>Get updates</h1><p class="lead">Leave your email to hear about releases and playtests. We only write when there is something worth reading.</p>
-  <form class="form" action="mailto:contact@blumixy.store" method="GET"><input type="hidden" name="subject" value="Subscribe"><button class="btn primary" type="submit">Subscribe</button><p class="note">We use your email only to send blumixy updates. Unsubscribe any time by replying “stop”.</p></form>
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-w3f data-sending="Sending…" data-ok="You’re subscribed. We’ll write when there’s news." data-err="The message didn’t go through. Check your connection and try again, or email us at contact@blumixy.store."><input type="hidden" name="access_key" value="c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"><input type="hidden" name="subject" value="blumixy.store: new subscriber (en)"><input type="hidden" name="from_name" value="blumixy.store"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="em">Email address</label><input id="em" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn primary" type="submit">Subscribe</button><p class="note">We use your email only to send blumixy updates. Unsubscribe any time by replying “stop”.</p><p class="status" role="status" aria-live="polite"></p></form><script>
+document.querySelectorAll('form[data-w3f]').forEach(function(f){f.addEventListener('submit',async function(ev){
+  ev.preventDefault();var b=f.querySelector('button[type=submit]'),s=f.querySelector('.status'),t=b.textContent;
+  b.disabled=true;b.textContent=f.dataset.sending;s.textContent='';s.className='status';
+  try{var r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});var j=await r.json();
+    if(!j.success)throw 0;f.reset();s.textContent=f.dataset.ok;s.classList.add('ok');
+  }catch(e){s.textContent=f.dataset.err;s.classList.add('err');}
+  b.disabled=false;b.textContent=t;});});
+</script>
 </div></section>
 
 </main>
