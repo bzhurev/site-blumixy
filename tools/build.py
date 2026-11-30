@@ -346,6 +346,11 @@ def contact_form(lang: str, page_key: str) -> str:
             f'<p class="note">{e(t["note"])}</p><p class="status" role="status" aria-live="polite"></p></form>{FORM_JS}')
 
 
+def contact_href(lang: str) -> str:
+    """Where "Email us" buttons lead: the contact form on the home page, or a mailto link if forms are off."""
+    return f"{url(lang, 'home')}#contact" if WEB3FORMS_KEY else f"mailto:{EMAIL}"
+
+
 def social_list() -> str:
     return '<ul class="social">' + "".join(
         f'<li><a href="{u}" rel="me noopener">{n}</a></li>' for n, u in SOCIAL) + "</ul>"
@@ -519,7 +524,7 @@ def home(lang: str) -> str:
       <h1>{e(c["h1"])}</h1>
       <p class="lead">{e(c["lead"])}</p>
       <div class="actions">
-        <a class="btn primary" href="mailto:{EMAIL}">{e(t["contact_us"])}</a>
+        <a class="btn primary" href="{contact_href(lang)}">{e(t["contact_us"])}</a>
         <a class="btn" href="{url(lang, 'services')}">{e(t["see_services"])}</a>
       </div>
     </div>
@@ -568,7 +573,7 @@ def home(lang: str) -> str:
   </div>
 </section>
 
-<section class="section contact">
+<section class="section contact" id="contact">
   <div class="wrap{' contact-grid' if WEB3FORMS_KEY else ''}">
     <div>
       <h2>{e(c["contact_h"])}</h2>
@@ -621,7 +626,7 @@ def about(lang: str) -> str:
 <section class="section"><div class="wrap prose">
   <h2 style="margin-top:0">{e(c["wh"])}</h2>
   <ul>{"".join(f"<li>{e(x)}</li>" for x in c["w"])}</ul>
-  <div class="actions"><a class="btn primary" href="mailto:{EMAIL}">{e(T[lang]["contact_us"])}</a></div>
+  <div class="actions"><a class="btn primary" href="{contact_href(lang)}">{e(T[lang]["contact_us"])}</a></div>
 </div></section>
 """
     return page(lang, "about", url(lang, "about"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "about"))
@@ -652,7 +657,7 @@ def services(lang: str) -> str:
   <div class="section-head"><h2>{e(c["how"])}</h2></div>
   <ol class="steps">{steps}</ol>
 </div></section>
-<section class="section contact"><div class="wrap{' contact-grid' if WEB3FORMS_KEY else ''}"><div>
+<section class="section contact" id="contact"><div class="wrap{' contact-grid' if WEB3FORMS_KEY else ''}"><div>
   <h2>{e(c["cta_h"])}</h2><p class="lead" style="margin-top:16px">{e(c["cta_p"])}</p>
   <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
 </div>{contact_form(lang, "services")}</div></section>
