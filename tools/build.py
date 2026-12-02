@@ -693,7 +693,7 @@ SHOP = {
         pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
         deliver="After payment, you receive the PDF and the ZIP by email.",
         note="Pay with PayPal or card from abroad, or with a Ukrainian card. Files are delivered right after payment.",
-        ai="These guides and the code were created with the help of AI (Claude by Anthropic) and checked with automated tests that stand in for Telegram and the AI model. Not affiliated with or endorsed by Telegram or Anthropic.",
+        ai="These guides and the code were created by blumixy with the help of AI (Claude by Anthropic). Not affiliated with or endorsed by Telegram or Anthropic.",
         use="You may use the code in your own personal and commercial projects. Please do not resell or share the guides themselves.",
         products=[
             dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
@@ -721,7 +721,7 @@ SHOP = {
         pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
         deliver="Після оплати PDF і ZIP надходять на вашу пошту.",
         note="Оплата карткою (в тому числі українською) або PayPal із-за кордону. Файли надходять одразу після оплати.",
-        ai="Гайди й код створені за допомогою ШІ (Claude, Anthropic) і перевірені автотестами, які замінюють Telegram та ШІ-модель. Не пов’язано з Telegram чи Anthropic і не схвалено ними.",
+        ai="Гайди й код створені в blumixy за допомогою ШІ (Claude, Anthropic). Не пов’язано з Telegram чи Anthropic і не схвалено ними.",
         use="Код можна використовувати у власних особистих і комерційних проєктах. Гайди не можна перепродавати чи поширювати.",
         products=[
             dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
