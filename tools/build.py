@@ -21,6 +21,19 @@ WEB3FORMS_KEY = "c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"                     # Web
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
 BUILD_DATE = date(2026, 11, 25)
+
+# ---- Shop settings. Fill in the links after each listing is published; empty ones are hidden.
+SHOP_LINKS = {          # marketplace listings
+    "Etsy": "",
+    "Payhip": "",
+    "Gumroad": "",
+    "BlackSea": "",
+}
+PAY_LINKS = {           # direct checkout pages (payment provider hosted)
+    "usd": "",          # card / PayPal checkout in USD
+    "uah": "",          # card checkout in UAH (e.g. Monobank, LiqPay, WayForPay)
+}
+PRICE = {"usd": "$12.99", "uah": ""}
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/blumixy_official/"),
     ("TikTok", "https://www.tiktok.com/@blumixy_official"),
@@ -41,7 +54,7 @@ e = html.escape
 # ---------------------------------------------------------------- strings
 T = {
     "en": {
-        "nav": [("about", "About"), ("services", "Services"), ("news", "News"), ("press", "Press")],
+        "nav": [("about", "About"), ("services", "Services"), ("shop", "Shop"), ("news", "News"), ("press", "Press")],
         "skip": "Skip to content",
         "contact_us": "Email us",
         "see_services": "See services",
@@ -57,7 +70,7 @@ T = {
         "all_news": "All news",
     },
     "uk": {
-        "nav": [("about", "Про нас"), ("services", "Послуги"), ("news", "Новини"), ("press", "Преса")],
+        "nav": [("about", "Про нас"), ("services", "Послуги"), ("shop", "Магазин"), ("news", "Новини"), ("press", "Преса")],
         "skip": "Перейти до змісту",
         "contact_us": "Написати нам",
         "see_services": "Наші послуги",
@@ -226,6 +239,7 @@ def url(lang: str, key: str) -> str:
         "home": f"{p}/",
         "about": f"{p}/about.html",
         "services": f"{p}/services.html",
+        "shop": f"{p}/shop.html",
         "news": f"{p}/news/",
         "press": f"{p}/press/",
         "subscribe": f"{p}/subscribe.html",
@@ -669,6 +683,97 @@ def services(lang: str) -> str:
     return page(lang, "services", url(lang, "services"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "services"))
 
 
+BLACKSEA = "https://nookbyte.blacksea.in.ua"
+
+SHOP = {
+    "en": dict(
+        title="Shop", desc="Digital products by blumixy: Telegram bot source code with PDF guides. Shared Planner bot and AI assistant bot.",
+        h1="Shop", lead="Small digital products we build and use ourselves. Each one comes in English and Ukrainian.",
+        buy="Buy on BlackSea ({p})", also="Pick the English or Ukrainian version on the product page.",
+        pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
+        deliver="After payment, you receive the PDF and the ZIP by email.",
+        note="Pay with PayPal or card from abroad, or with a Ukrainian card. Files are delivered right after payment.",
+        ai="These guides and the code were created with the help of AI (Claude by Anthropic) and checked with automated tests that stand in for Telegram and the AI model. Not affiliated with or endorsed by Telegram or Anthropic.",
+        use="You may use the code in your own personal and commercial projects. Please do not resell or share the guides themselves.",
+        products=[
+            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+                 name="Shared Planner Telegram Bot", tag="Python source code + 32-page PDF guide",
+                 intro="A private Telegram bot for two: couples, families or flatmates. Build it, run it, change it.",
+                 feats=["Shared shopping list and tasks", "Important dates with warnings 7, 3 and 1 days ahead",
+                        "Reminders in plain English, morning and evening digest", "Random picker and a daily question (answers stay hidden until both answer)",
+                        "Memories box, watch list and a recipe book with step-by-step cooking mode",
+                        "Private: only the Telegram IDs you list can use it", "Python 3.10+, aiogram 3, SQLite. No paid API needed",
+                        "Runs on Windows, Linux (systemd) or Docker; automated tests included"]),
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+                 name="AI Assistant Telegram Bot", tag="Python source code + 24-page PDF guide",
+                 intro="Your own AI assistant in Telegram, powered by Claude. Build it in a weekend and make it yours.",
+                 feats=["Conversation memory per user, with /reset to start fresh", "Daily request limit per user (/usage) to control costs",
+                        "Private by default: only the Telegram IDs you list can use it", "Editable system prompt: change the bot's role and tone",
+                        "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
+                        "Needs your own Anthropic API key (usage is billed by Anthropic)",
+                        "Runs on Windows, Linux or Docker; step-by-step guide from BotFather to deployment"]),
+        ],
+    ),
+    "uk": dict(
+        title="Магазин", desc="Цифрові продукти blumixy: код Telegram-ботів і PDF-гайди. Бот-планувальник для двох та ШІ-асистент.",
+        h1="Магазин", lead="Невеликі цифрові продукти, які ми робимо й використовуємо самі. Кожен доступний українською та англійською.",
+        buy="Купити на BlackSea ({p})", also="Українську або англійську версію обираєте на сторінці продукту.",
+        pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
+        deliver="Після оплати PDF і ZIP надходять на вашу пошту.",
+        note="Оплата карткою (в тому числі українською) або PayPal із-за кордону. Файли надходять одразу після оплати.",
+        ai="Гайди й код створені за допомогою ШІ (Claude, Anthropic) і перевірені автотестами, які замінюють Telegram та ШІ-модель. Не пов’язано з Telegram чи Anthropic і не схвалено ними.",
+        use="Код можна використовувати у власних особистих і комерційних проєктах. Гайди не можна перепродавати чи поширювати.",
+        products=[
+            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+                 name="Спільний Telegram-бот-планувальник", tag="Код Python + PDF-гайд на 33 сторінки",
+                 intro="Приватний Telegram-бот для двох: пари, родини чи сусідів. Зберіть, запустіть і змініть під себе.",
+                 feats=["Спільний список покупок і завдання", "Важливі дати з нагадуванням за 7, 3 та 1 день",
+                        "Нагадування простою мовою, ранковий і вечірній дайджест", "Випадковий вибір і питання дня (відповіді приховані, поки не відповіли обоє)",
+                        "Скринька спогадів, список фільмів і книга рецептів з покроковим режимом",
+                        "Приватність: бот відповідає лише Telegram ID зі списку", "Python 3.10+, aiogram 3, SQLite. Платні API не потрібні",
+                        "Працює на Windows, Linux (systemd) або Docker; є автотести"]),
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+                 name="Telegram-бот із ШІ-асистентом", tag="Код Python + PDF-гайд на 24 сторінки",
+                 intro="Власний ШІ-асистент у Telegram на базі Claude. Зберіть за вихідні й налаштуйте під себе.",
+                 feats=["Пам’ять розмови для кожного користувача, /reset для чистого старту", "Денний ліміт запитів на користувача (/usage), щоб контролювати витрати",
+                        "Приватність: бот відповідає лише Telegram ID зі списку", "Редагований системний промпт: змініть роль і тон бота",
+                        "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
+                        "Потрібен власний ключ Anthropic API (використання оплачується в Anthropic)",
+                        "Працює на Windows, Linux або Docker; покроковий гайд від BotFather до розгортання"]),
+        ],
+    ),
+}
+
+
+def shop(lang: str) -> str:
+    c = SHOP[lang]
+    items = ""
+    for pr in c["products"]:
+        feats = "".join(f"<li>{e(f)}</li>" for f in pr["feats"])
+        items += f"""<section class="section" style="border-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
+<div><h2>{e(pr["name"])}</h2><p><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
+<p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a></p>
+<p class="muted">{e(c["also"])}</p></div>
+<ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul></div></section>
+"""
+    extra = ""
+    market = "".join(f'<a class="btn" href="{e(u)}" rel="noopener">{e(n)}</a> '
+                     for n, u in SHOP_LINKS.items() if u)
+    if market:
+        extra += f'<p class="actions">{market}</p>'
+    body = f"""
+<section class="page-head"><div class="wrap">
+  <h1>{e(c["h1"])}</h1><p class="lead">{e(c["lead"])}</p>
+</div></section>
+{items}<section class="section" style="border-top:0"><div class="wrap">
+  {extra}<p class="muted" style="max-width:46em">{e(c["note"])}</p>
+  <p class="muted" style="margin-top:24px;max-width:46em">{e(c["use"])}</p>
+  <p class="muted" style="max-width:46em">{e(c["ai"])}</p>
+</div></section>
+"""
+    return page(lang, "shop", url(lang, "shop"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "shop"))
+
+
 def news_index(lang: str) -> str:
     c = {"en": dict(title="News", desc="Company news, releases and devlogs from blumixy.", lead="Company updates, releases and devlogs."),
          "uk": dict(title="Новини", desc="Новини студії, релізи та девлоги blumixy.", lead="Оновлення студії, релізи та девлоги.")}[lang]
@@ -915,7 +1020,7 @@ def feeds() -> dict[str, str]:
 
 
 def sitemap() -> str:
-    keys = ["home", "about", "services", "news", "press", "subscribe", "privacy", "terms"] + [p["slug"] for p in POSTS]
+    keys = ["home", "about", "services", "shop", "news", "press", "subscribe", "privacy", "terms"] + [p["slug"] for p in POSTS]
     out = []
     for k in keys:
         for lg in LANGS:
@@ -934,7 +1039,7 @@ def path_to_file(p: str) -> str:
 def main() -> None:
     files: dict[str, str] = {}
     for lg in LANGS:
-        for fn in (home, about, services, news_index, press, subscribe):
+        for fn in (home, about, services, shop, news_index, press, subscribe):
             key = fn.__name__.replace("news_index", "news")
             files[path_to_file(url(lg, key))] = fn(lg)
         for k in ("privacy", "terms"):
