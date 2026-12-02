@@ -689,7 +689,7 @@ SHOP = {
     "en": dict(
         title="Shop", desc="Digital products by blumixy: Telegram bot source code with PDF guides. Shared Planner bot and AI assistant bot.",
         h1="Shop", lead="Small digital products we build and use ourselves. Each one comes in English and Ukrainian.",
-        buy="Buy on BlackSea ({p})", also="Pick the English or Ukrainian version on the product page.",
+        buy="Buy ({p})", also="Pick the English or Ukrainian version on the product page.",
         pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
         deliver="After payment, you receive the PDF and the ZIP by email.",
         note="Pay with PayPal or card from abroad, or with a Ukrainian card. Files are delivered right after payment.",
@@ -717,7 +717,7 @@ SHOP = {
     "uk": dict(
         title="Магазин", desc="Цифрові продукти blumixy: код Telegram-ботів і PDF-гайди. Бот-планувальник для двох та ШІ-асистент.",
         h1="Магазин", lead="Невеликі цифрові продукти, які ми робимо й використовуємо самі. Кожен доступний українською та англійською.",
-        buy="Купити на BlackSea ({p})", also="Українську або англійську версію обираєте на сторінці продукту.",
+        buy="Купити ({p})", also="Українську або англійську версію обираєте на сторінці продукту.",
         pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
         deliver="Після оплати PDF і ZIP надходять на вашу пошту.",
         note="Оплата карткою (в тому числі українською) або PayPal із-за кордону. Файли надходять одразу після оплати.",
