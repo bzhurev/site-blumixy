@@ -768,7 +768,6 @@ def shop(lang: str) -> str:
 {items}<section class="section" style="border-top:0"><div class="wrap">
   {extra}<p class="muted" style="max-width:46em">{e(c["note"])}</p>
   <p class="muted" style="margin-top:24px;max-width:46em">{e(c["use"])}</p>
-  <p class="muted" style="max-width:46em">{e(c["ai"])}</p>
 </div></section>
 """
     return page(lang, "shop", url(lang, "shop"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "shop"))
