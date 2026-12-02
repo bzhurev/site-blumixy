@@ -683,70 +683,90 @@ def services(lang: str) -> str:
     return page(lang, "services", url(lang, "services"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "services"))
 
 
+BLACKSEA = "https://nookbyte.blacksea.in.ua"
+
 SHOP = {
     "en": dict(
-        title="Shop", desc="Digital products by blumixy: Shared Planner Telegram Bot, source code and PDF guide.",
-        h1="Shop", lead="Small digital products we build and use ourselves.",
-        name="Shared Planner Telegram Bot",
-        tag="Python source code + 32-page PDF guide",
-        intro="A private Telegram bot for two: couples, families or flatmates. Build it, run it, change it.",
-        feats=["Shared shopping list and tasks", "Important dates with warnings 7, 3 and 1 days ahead",
-               "Reminders in plain English, morning and evening digest", "Random picker and a daily question (answers stay hidden until both answer)",
-               "Memories box, watch list and a recipe book with step-by-step cooking mode",
-               "Private: only the Telegram IDs you list can use it", "Python 3.10+, aiogram 3, SQLite. No paid API needed",
-               "Runs on Windows, Linux (systemd) or Docker; automated tests included"],
-        buy="Where to buy", pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
-        soon="Coming soon. Write to us if you want it now:",
+        title="Shop", desc="Digital products by blumixy: Telegram bot source code with PDF guides. Shared Planner bot and AI assistant bot.",
+        h1="Shop", lead="Small digital products we build and use ourselves. Each one comes in English and Ukrainian.",
+        buy="Buy on BlackSea ({p})", also="Pick the English or Ukrainian version on the product page.",
+        pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
         deliver="After payment, you receive the PDF and the ZIP by email.",
-        ai="This guide and the code were created with the help of AI (Claude by Anthropic), based on a bot the author uses daily, and checked with automated tests. Not affiliated with or endorsed by Telegram.",
-        use="You may use the code in your own personal and commercial projects. Please do not resell or share the guide itself.",
+        note="Pay with PayPal or card from abroad, or with a Ukrainian card. Files are delivered right after payment.",
+        ai="These guides and the code were created with the help of AI (Claude by Anthropic) and checked with automated tests that stand in for Telegram and the AI model. Not affiliated with or endorsed by Telegram or Anthropic.",
+        use="You may use the code in your own personal and commercial projects. Please do not resell or share the guides themselves.",
+        products=[
+            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+                 name="Shared Planner Telegram Bot", tag="Python source code + 32-page PDF guide",
+                 intro="A private Telegram bot for two: couples, families or flatmates. Build it, run it, change it.",
+                 feats=["Shared shopping list and tasks", "Important dates with warnings 7, 3 and 1 days ahead",
+                        "Reminders in plain English, morning and evening digest", "Random picker and a daily question (answers stay hidden until both answer)",
+                        "Memories box, watch list and a recipe book with step-by-step cooking mode",
+                        "Private: only the Telegram IDs you list can use it", "Python 3.10+, aiogram 3, SQLite. No paid API needed",
+                        "Runs on Windows, Linux (systemd) or Docker; automated tests included"]),
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+                 name="AI Assistant Telegram Bot", tag="Python source code + 24-page PDF guide",
+                 intro="Your own AI assistant in Telegram, powered by Claude. Build it in a weekend and make it yours.",
+                 feats=["Conversation memory per user, with /reset to start fresh", "Daily request limit per user (/usage) to control costs",
+                        "Private by default: only the Telegram IDs you list can use it", "Editable system prompt: change the bot's role and tone",
+                        "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
+                        "Needs your own Anthropic API key (usage is billed by Anthropic)",
+                        "Runs on Windows, Linux or Docker; step-by-step guide from BotFather to deployment"]),
+        ],
     ),
     "uk": dict(
-        title="Магазин", desc="Цифрові продукти blumixy: Telegram-бот-планувальник для двох, код і PDF-гайд.",
-        h1="Магазин", lead="Невеликі цифрові продукти, які ми робимо й використовуємо самі.",
-        name="Спільний Telegram-бот-планувальник",
-        tag="Код Python + PDF-гайд на 32 сторінки",
-        intro="Приватний Telegram-бот для двох: пари, родини чи сусідів. Зберіть, запустіть і змініть під себе.",
-        feats=["Спільний список покупок і завдання", "Важливі дати з нагадуванням за 7, 3 та 1 день",
-               "Нагадування простою мовою, ранковий і вечірній дайджест", "Випадковий вибір і питання дня (відповіді приховані, поки не відповіли обоє)",
-               "Скринька спогадів, список фільмів і книга рецептів з покроковим режимом",
-               "Приватність: бот відповідає лише Telegram ID зі списку", "Python 3.10+, aiogram 3, SQLite. Платні API не потрібні",
-               "Працює на Windows, Linux (systemd) або Docker; є автотести"],
-        buy="Де придбати", pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
-        soon="Скоро. Напишіть нам, якщо потрібно вже зараз:",
+        title="Магазин", desc="Цифрові продукти blumixy: код Telegram-ботів і PDF-гайди. Бот-планувальник для двох та ШІ-асистент.",
+        h1="Магазин", lead="Невеликі цифрові продукти, які ми робимо й використовуємо самі. Кожен доступний українською та англійською.",
+        buy="Купити на BlackSea ({p})", also="Українську або англійську версію обираєте на сторінці продукту.",
+        pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
         deliver="Після оплати PDF і ZIP надходять на вашу пошту.",
-        ai="Гайд і код створені за допомогою ШІ (Claude, Anthropic) на основі бота, яким автор користується щодня, і перевірені автотестами. Не пов’язано з Telegram і не схвалено ним.",
-        use="Код можна використовувати у власних особистих і комерційних проєктах. Гайд не можна перепродавати чи поширювати.",
+        note="Оплата карткою (в тому числі українською) або PayPal із-за кордону. Файли надходять одразу після оплати.",
+        ai="Гайди й код створені за допомогою ШІ (Claude, Anthropic) і перевірені автотестами, які замінюють Telegram та ШІ-модель. Не пов’язано з Telegram чи Anthropic і не схвалено ними.",
+        use="Код можна використовувати у власних особистих і комерційних проєктах. Гайди не можна перепродавати чи поширювати.",
+        products=[
+            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+                 name="Спільний Telegram-бот-планувальник", tag="Код Python + PDF-гайд на 33 сторінки",
+                 intro="Приватний Telegram-бот для двох: пари, родини чи сусідів. Зберіть, запустіть і змініть під себе.",
+                 feats=["Спільний список покупок і завдання", "Важливі дати з нагадуванням за 7, 3 та 1 день",
+                        "Нагадування простою мовою, ранковий і вечірній дайджест", "Випадковий вибір і питання дня (відповіді приховані, поки не відповіли обоє)",
+                        "Скринька спогадів, список фільмів і книга рецептів з покроковим режимом",
+                        "Приватність: бот відповідає лише Telegram ID зі списку", "Python 3.10+, aiogram 3, SQLite. Платні API не потрібні",
+                        "Працює на Windows, Linux (systemd) або Docker; є автотести"]),
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+                 name="Telegram-бот із ШІ-асистентом", tag="Код Python + PDF-гайд на 24 сторінки",
+                 intro="Власний ШІ-асистент у Telegram на базі Claude. Зберіть за вихідні й налаштуйте під себе.",
+                 feats=["Пам’ять розмови для кожного користувача, /reset для чистого старту", "Денний ліміт запитів на користувача (/usage), щоб контролювати витрати",
+                        "Приватність: бот відповідає лише Telegram ID зі списку", "Редагований системний промпт: змініть роль і тон бота",
+                        "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
+                        "Потрібен власний ключ Anthropic API (використання оплачується в Anthropic)",
+                        "Працює на Windows, Linux або Docker; покроковий гайд від BotFather до розгортання"]),
+        ],
     ),
 }
 
 
 def shop(lang: str) -> str:
     c = SHOP[lang]
-    feats = "".join(f"<li>{e(f)}</li>" for f in c["feats"])
+    items = ""
+    for pr in c["products"]:
+        feats = "".join(f"<li>{e(f)}</li>" for f in pr["feats"])
+        items += f"""<section class="section" style="border-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
+<div><h2>{e(pr["name"])}</h2><p><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
+<p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a></p>
+<p class="muted">{e(c["also"])}</p></div>
+<ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul></div></section>
+"""
+    extra = ""
     market = "".join(f'<a class="btn" href="{e(u)}" rel="noopener">{e(n)}</a> '
                      for n, u in SHOP_LINKS.items() if u)
-    pay = ""
-    if PAY_LINKS["usd"]:
-        pay += f'<a class="btn primary" href="{e(PAY_LINKS["usd"])}" rel="noopener">{e(c["pay_usd"].format(p=PRICE["usd"]))}</a> '
-    if PAY_LINKS["uah"]:
-        pay += f'<a class="btn primary" href="{e(PAY_LINKS["uah"])}" rel="noopener">{e(c["pay_uah"].format(p=PRICE["uah"] or "UAH"))}</a> '
-    buy = ""
-    if pay:
-        buy += f'<h3>{e(c["pay"])}</h3><p class="actions">{pay}</p><p class="muted">{e(c["deliver"])}</p>'
     if market:
-        buy += f'<h3>{e(c["buy"])}</h3><p class="actions">{market}</p>'
-    if not buy:
-        buy = f'<p>{e(c["soon"])} <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></p>'
+        extra += f'<p class="actions">{market}</p>'
     body = f"""
 <section class="page-head"><div class="wrap">
   <h1>{e(c["h1"])}</h1><p class="lead">{e(c["lead"])}</p>
 </div></section>
-<section><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
-<div><h2>{e(c["name"])}</h2><p><strong>{e(c["tag"])}</strong></p><p>{e(c["intro"])}</p></div>
-<ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul></div></section>
-<section class="section" style="border-top:0"><div class="wrap">
-  {buy}
+{items}<section class="section" style="border-top:0"><div class="wrap">
+  {extra}<p class="muted" style="max-width:46em">{e(c["note"])}</p>
   <p class="muted" style="margin-top:24px;max-width:46em">{e(c["use"])}</p>
   <p class="muted" style="max-width:46em">{e(c["ai"])}</p>
 </div></section>
