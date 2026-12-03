@@ -712,7 +712,13 @@ SHOP = {
                         "Private by default: only the Telegram IDs you list can use it", "Editable system prompt: change the bot's role and tone",
                         "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
                         "Needs your own Anthropic API key (usage is billed by Anthropic)",
-                        "Runs on Windows, Linux or Docker; step-by-step guide from BotFather to deployment"]),
+                        "Runs on Windows, Linux or Docker; step-by-step guide from BotFather to deployment"],
+                 roles_h="Roles you can give your bot (just edit one text)",
+                 roles=["Language tutor that gently corrects your mistakes", "Study helper that explains hard topics simply",
+                        "Editor for emails, CVs and posts", "Interview practice partner",
+                        "Cook that suggests recipes from what is in your fridge", "Day and trip planner",
+                        "Bedtime story teller for kids", "Idea generator for names, gifts and posts",
+                        "Copywriter for product descriptions and customer replies"]),
         ],
     ),
     "uk": dict(
@@ -740,7 +746,13 @@ SHOP = {
                         "Приватність: бот відповідає лише Telegram ID зі списку", "Редагований системний промпт: змініть роль і тон бота",
                         "Python 3.10+, aiogram 3, SQLite, Anthropic SDK",
                         "Потрібен власний ключ Anthropic API (використання оплачується в Anthropic)",
-                        "Працює на Windows, Linux або Docker; покроковий гайд від BotFather до розгортання"]),
+                        "Працює на Windows, Linux або Docker; покроковий гайд від BotFather до розгортання"],
+                 roles_h="Ролі, які можна задати боту (достатньо змінити один текст)",
+                 roles=["Репетитор мови, який м’яко виправляє помилки", "Помічник з навчання, що просто пояснює складні теми",
+                        "Редактор листів, резюме та постів", "Партнер для підготовки до співбесіди",
+                        "Кухар, який радить рецепти з того, що є в холодильнику", "Планувальник дня й подорожей",
+                        "Казкар для дітей на ніч", "Генератор ідей: назви, подарунки, пости",
+                        "Копірайтер для описів товарів і відповідей клієнтам"]),
         ],
     ),
 }
@@ -751,11 +763,15 @@ def shop(lang: str) -> str:
     items = ""
     for pr in c["products"]:
         feats = "".join(f"<li>{e(f)}</li>" for f in pr["feats"])
+        roles = ""
+        if pr.get("roles"):
+            rl = "".join(f"<li>{e(r)}</li>" for r in pr["roles"])
+            roles = f'<h3 style="margin:28px 0 8px">{e(pr["roles_h"])}</h3><ul style="margin:0;padding-left:1.2em;line-height:1.7">{rl}</ul>'
         items += f"""<section class="section" style="border-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
 <div><h2>{e(pr["name"])}</h2><p><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
 <p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a><a class="btn" href="{e(pr["gr"])}" rel="noopener">{e(c["buy2"].format(p=pr["price"]))}</a></p>
 <p class="muted">{e(c["also"])}</p></div>
-<ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul></div></section>
+<div><ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul>{roles}</div></div></section>
 """
     extra = ""
     market = "".join(f'<a class="btn" href="{e(u)}" rel="noopener">{e(n)}</a> '
