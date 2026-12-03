@@ -684,19 +684,20 @@ def services(lang: str) -> str:
 
 
 BLACKSEA = "https://nookbyte.blacksea.in.ua"
+GUMROAD = "https://bzhurev.gumroad.com/l"
 
 SHOP = {
     "en": dict(
         title="Shop", desc="Digital products by blumixy: Telegram bot source code with PDF guides. Shared Planner bot and AI assistant bot.",
         h1="Shop", lead="Small digital products we build and use ourselves. Each one comes in English and Ukrainian.",
-        buy="Buy ({p})", also="Pick the English or Ukrainian version on the product page.",
+        buy="Buy on BlackSea ({p})", buy2="Buy on Gumroad ({p})", where="Choose where to pay: BlackSea accepts Ukrainian and international cards, Gumroad accepts cards and PayPal.", also="Pick the English or Ukrainian version on the product page.",
         pay="Pay directly", pay_usd="Pay by card ({p})", pay_uah="Pay by card in UAH ({p})",
         deliver="After payment, you receive the PDF and the ZIP by email.",
         note="Pay with PayPal or card from abroad, or with a Ukrainian card. Files are delivered right after payment.",
         ai="These guides and the code were created by blumixy with the help of AI (Claude by Anthropic). Not affiliated with or endorsed by Telegram or Anthropic.",
         use="You may use the code in your own personal and commercial projects. Please do not resell or share the guides themselves.",
         products=[
-            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+            dict(key="planner", url=BLACKSEA + "/l/gho", gr=GUMROAD + "/shared-planner-telegram-bot", price="$13",
                  name="Shared Planner Telegram Bot", tag="Python source code + 32-page PDF guide",
                  intro="A private Telegram bot for two: couples, families or flatmates. Build it, run it, change it.",
                  feats=["Shared shopping list and tasks", "Important dates with warnings 7, 3 and 1 days ahead",
@@ -704,7 +705,7 @@ SHOP = {
                         "Memories box, watch list and a recipe book with step-by-step cooking mode",
                         "Private: only the Telegram IDs you list can use it", "Python 3.10+, aiogram 3, SQLite. No paid API needed",
                         "Runs on Windows, Linux (systemd) or Docker; automated tests included"]),
-            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", gr=GUMROAD + "/ai-assistant-telegram-bot", price="$14.95",
                  name="AI Assistant Telegram Bot", tag="Python source code + 24-page PDF guide",
                  intro="Your own AI assistant in Telegram, powered by Claude. Build it in a weekend and make it yours.",
                  feats=["Conversation memory per user, with /reset to start fresh", "Daily request limit per user (/usage) to control costs",
@@ -717,14 +718,14 @@ SHOP = {
     "uk": dict(
         title="Магазин", desc="Цифрові продукти blumixy: код Telegram-ботів і PDF-гайди. Бот-планувальник для двох та ШІ-асистент.",
         h1="Магазин", lead="Невеликі цифрові продукти, які ми робимо й використовуємо самі. Кожен доступний українською та англійською.",
-        buy="Купити ({p})", also="Українську або англійську версію обираєте на сторінці продукту.",
+        buy="Купити на BlackSea ({p})", buy2="Купити на Gumroad ({p})", where="Оберіть, де платити: BlackSea приймає українські та міжнародні картки, Gumroad приймає картки й PayPal.", also="Українську або англійську версію обираєте на сторінці продукту.",
         pay="Оплатити напряму", pay_usd="Оплатити карткою ({p})", pay_uah="Оплатити карткою в гривнях ({p})",
         deliver="Після оплати PDF і ZIP надходять на вашу пошту.",
         note="Оплата карткою (в тому числі українською) або PayPal із-за кордону. Файли надходять одразу після оплати.",
         ai="Гайди й код створені в blumixy за допомогою ШІ (Claude, Anthropic). Не пов’язано з Telegram чи Anthropic і не схвалено ними.",
         use="Код можна використовувати у власних особистих і комерційних проєктах. Гайди не можна перепродавати чи поширювати.",
         products=[
-            dict(key="planner", url=BLACKSEA + "/l/gho", price="$13",
+            dict(key="planner", url=BLACKSEA + "/l/gho", gr=GUMROAD + "/shared-planner-telegram-bot", price="$13",
                  name="Спільний Telegram-бот-планувальник", tag="Код Python + PDF-гайд на 33 сторінки",
                  intro="Приватний Telegram-бот для двох: пари, родини чи сусідів. Зберіть, запустіть і змініть під себе.",
                  feats=["Спільний список покупок і завдання", "Важливі дати з нагадуванням за 7, 3 та 1 день",
@@ -732,7 +733,7 @@ SHOP = {
                         "Скринька спогадів, список фільмів і книга рецептів з покроковим режимом",
                         "Приватність: бот відповідає лише Telegram ID зі списку", "Python 3.10+, aiogram 3, SQLite. Платні API не потрібні",
                         "Працює на Windows, Linux (systemd) або Docker; є автотести"]),
-            dict(key="aibot", url=BLACKSEA + "/l/sjw", price="$14.95",
+            dict(key="aibot", url=BLACKSEA + "/l/sjw", gr=GUMROAD + "/ai-assistant-telegram-bot", price="$14.95",
                  name="Telegram-бот із ШІ-асистентом", tag="Код Python + PDF-гайд на 24 сторінки",
                  intro="Власний ШІ-асистент у Telegram на базі Claude. Зберіть за вихідні й налаштуйте під себе.",
                  feats=["Пам’ять розмови для кожного користувача, /reset для чистого старту", "Денний ліміт запитів на користувача (/usage), щоб контролювати витрати",
@@ -752,7 +753,7 @@ def shop(lang: str) -> str:
         feats = "".join(f"<li>{e(f)}</li>" for f in pr["feats"])
         items += f"""<section class="section" style="border-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
 <div><h2>{e(pr["name"])}</h2><p><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
-<p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a></p>
+<p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a><a class="btn" href="{e(pr["gr"])}" rel="noopener">{e(c["buy2"].format(p=pr["price"]))}</a></p>
 <p class="muted">{e(c["also"])}</p></div>
 <ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul></div></section>
 """
@@ -766,7 +767,7 @@ def shop(lang: str) -> str:
   <h1>{e(c["h1"])}</h1><p class="lead">{e(c["lead"])}</p>
 </div></section>
 {items}<section class="section" style="border-top:0"><div class="wrap">
-  {extra}<p class="muted" style="max-width:46em">{e(c["note"])}</p>
+  {extra}<p class="muted" style="max-width:46em">{e(c["where"])}</p>
   <p class="muted" style="margin-top:24px;max-width:46em">{e(c["use"])}</p>
 </div></section>
 """
