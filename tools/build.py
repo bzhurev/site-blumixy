@@ -20,7 +20,8 @@ EMAIL = "contact@blumixy.store"          # forwarded to Gmail via Cloudflare Ema
 WEB3FORMS_KEY = "c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"                     # Web3Forms access key; submissions go to the email it was created for. Empty = forms fall back to email links
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
-BUILD_DATE = date(2026, 11, 25)
+BUILD_DATE = date(2026, 12, 23)     # last site update: sitemap and footer year
+LEGAL_DATES = {"privacy": date(2026, 11, 30), "terms": date(2026, 11, 25)}  # change when the text changes
 
 # ---- Shop settings. Fill in the links after each listing is published; empty ones are hidden.
 SHOP_LINKS = {          # marketplace listings
@@ -59,7 +60,7 @@ T = {
         "contact_us": "Email us",
         "see_services": "See services",
         "read_more": "Learn more",
-        "foot_studio": "Product studio for AI software, integrations and casual games.",
+        "foot_studio": "Product studio for AI software, integrations, mobile apps and games.",
         "foot_company": "Company", "foot_follow": "Follow", "foot_legal": "Legal",
         "privacy": "Privacy", "terms": "Terms", "subscribe": "Get updates",
         "rights": "All rights reserved.",
@@ -75,7 +76,7 @@ T = {
         "contact_us": "Написати нам",
         "see_services": "Наші послуги",
         "read_more": "Детальніше",
-        "foot_studio": "Продуктова студія: ПЗ зі ШІ, інтеграції та казуальні ігри.",
+        "foot_studio": "Продуктова студія: ПЗ зі ШІ, інтеграції, застосунки та ігри.",
         "foot_company": "Студія", "foot_follow": "Соцмережі", "foot_legal": "Документи",
         "privacy": "Конфіденційність", "terms": "Умови", "subscribe": "Отримувати новини",
         "rights": "Усі права захищено.",
@@ -475,7 +476,9 @@ def page(lang: str, key: str, path: str, title: str, desc: str, body: str,
   </div>
 </footer>
 <script>
-(function(){{var h=document.querySelector('.site-head');function s(){{h.classList.toggle('scrolled',window.scrollY>8)}}addEventListener('scroll',s,{{passive:true}});s();}})();
+(function(){{var h=document.querySelector('.site-head');function s(){{h.classList.toggle('scrolled',window.scrollY>8)}}addEventListener('scroll',s,{{passive:true}});s();
+  // on phones the menu scrolls sideways: bring the current page into view
+  var m=document.querySelector('.menu'),a=m&&m.querySelector('[aria-current]');if(a)m.scrollLeft=a.offsetLeft-m.offsetLeft-(m.clientWidth-a.offsetWidth)/2;}})();
 </script>
 </body>
 </html>
@@ -487,11 +490,11 @@ def home(lang: str) -> str:
     c = {
         "en": dict(
             title="blumixy — AI software, integrations and games",
-            desc="blumixy is a product studio building AI-powered software, integrations and casual games.",
+            desc="blumixy is a product studio building AI-powered software, integrations, mobile apps and games.",
             h1="AI software, pragmatic integrations and polished apps",
             lead="We help teams ship fast and clean: AI assistants, workflow automation, web and mobile apps. Games are our own product line.",
             what_h="What we build",
-            what_p="Three things, done properly. Every project starts small and earns its next step.",
+            what_p="Four things, done properly. Every project starts small and earns its next step.",
             games_t="Games", games_p="Cozy casual titles with clean UI and satisfying mechanics. Our first one is almost out.",
             games_li=["Blumixy Puzzle, a merge-and-match for iOS and Android", "Devlogs and playtests in the open"],
             how_h="How a project runs", how_p="Short cycles with a measurable result at the end of each one.",
@@ -503,11 +506,11 @@ def home(lang: str) -> str:
         ),
         "uk": dict(
             title="blumixy — ПЗ зі ШІ, інтеграції та ігри",
-            desc="blumixy — продуктова студія: програмне забезпечення зі ШІ, інтеграції та казуальні ігри.",
+            desc="blumixy — продуктова студія: програмне забезпечення зі ШІ, інтеграції, застосунки та ігри.",
             h1="ПЗ зі ШІ, практичні інтеграції та якісні застосунки",
             lead="Допомагаємо командам запускатися швидко й чисто: ШІ-асистенти, автоматизація процесів, веб- і мобільні застосунки. Ігри — наш власний продуктовий напрям.",
             what_h="Що ми робимо",
-            what_p="Три напрями, зроблені як слід. Кожен проєкт починається з малого і переходить на наступний етап лише після результату.",
+            what_p="Чотири напрями, зроблені як слід. Кожен проєкт починається з малого і переходить на наступний етап лише після результату.",
             games_t="Ігри", games_p="Затишні казуальні ігри з чистим інтерфейсом і приємними механіками. Перша майже готова.",
             games_li=["Blumixy Puzzle — merge-and-match для iOS та Android", "Відкриті девлоги та плейтести"],
             how_h="Як іде проєкт", how_p="Короткі цикли з вимірюваним результатом наприкінці кожного.",
@@ -614,7 +617,7 @@ def about(lang: str) -> str:
     c = {
         "en": dict(title="About", desc="About blumixy: a small product studio for AI software, integrations and games.",
                    h1="About blumixy",
-                   lead="We are a small product studio. We design and ship AI-powered software and pragmatic integrations for other teams, and we make our own casual games.",
+                   lead="We are a small product studio. We design and ship AI-powered software and pragmatic integrations for other teams, and we make our own mobile apps and casual games.",
                    ph="What we believe",
                    p=[("Clarity over noise", "If an interface or a report needs explaining, it isn’t finished yet."),
                       ("Pragmatic engineering", "The simplest stack that does the job, with room to grow when it’s needed."),
@@ -625,7 +628,7 @@ def about(lang: str) -> str:
                       "Care for performance and UX in everything we ship, from internal tools to games."]),
         "uk": dict(title="Про нас", desc="Про blumixy: невелика продуктова студія — ПЗ зі ШІ, інтеграції та ігри.",
                    h1="Про blumixy",
-                   lead="Ми невелика продуктова студія. Проєктуємо та запускаємо ПЗ зі ШІ та практичні інтеграції для інших команд, а також робимо власні казуальні ігри.",
+                   lead="Ми невелика продуктова студія. Проєктуємо та запускаємо ПЗ зі ШІ та практичні інтеграції для інших команд, а також робимо власні застосунки та казуальні ігри.",
                    ph="У що ми віримо",
                    p=[("Ясність замість шуму", "Якщо інтерфейс чи звіт треба пояснювати, роботу ще не завершено."),
                       ("Прагматична інженерія", "Найпростіший стек, що виконує задачу, із запасом для росту."),
@@ -772,7 +775,7 @@ def shop(lang: str) -> str:
             rl = "".join(f"<li>{e(r)}</li>" for r in pr["roles"])
             roles = f'<h3 style="margin:28px 0 8px">{e(pr["roles_h"])}</h3><ul style="margin:0;padding-left:1.2em;line-height:1.7">{rl}</ul>'
         items += f"""<section class="section" style="border-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
-<div><h2>{e(pr["name"])}</h2><p><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
+<div><h2>{e(pr["name"])}</h2><p style="margin-top:10px"><strong>{e(pr["tag"])}</strong></p><p>{e(pr["intro"])}</p>
 <p class="actions"><a class="btn primary" href="{e(pr["url"])}" rel="noopener">{e(c["buy"].format(p=pr["price"]))}</a><a class="btn" href="{e(pr["gr"])}" rel="noopener">{e(c["buy2"].format(p=pr["price"]))}</a></p>
 <p class="muted">{e(c["also"])}</p></div>
 <div><ul style="margin:0;padding-left:1.2em;line-height:1.7">{feats}</ul>{roles}</div></div></section>
@@ -845,19 +848,19 @@ def press(lang: str) -> str:
         "en": dict(title="Press kit", desc="Press kit: logos, assets and facts about blumixy.",
                    lead="Logos, images and short facts for articles, posts and partner pages.",
                    facts_h="Quick facts", assets_h="Logos and images", boiler_h="About blumixy, in two sentences",
-                   f=[("Focus", "AI integrations, software products, automation, casual games"),
+                   f=[("Focus", "AI integrations, software products, automation, mobile apps, casual games"),
                       ("Website", f'<a href="{DOMAIN}/">blumixy.store</a>'),
                       ("Email", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')],
                    dl="Download", zip="Download the full press kit (ZIP)",
-                   boiler="blumixy is a product studio designing and shipping AI-powered software and integrations. We combine clean design, pragmatic engineering and measurable outcomes, and make our own casual games."),
+                   boiler="blumixy is a product studio designing and shipping AI-powered software and integrations. We combine clean design, pragmatic engineering and measurable outcomes, and make our own mobile apps and casual games."),
         "uk": dict(title="Пресматеріали", desc="Пресматеріали: логотипи, зображення та факти про blumixy.",
                    lead="Логотипи, зображення та короткі факти для статей, публікацій і сторінок партнерів.",
                    facts_h="Коротко", assets_h="Логотипи та зображення", boiler_h="Про blumixy у двох реченнях",
-                   f=[("Напрями", "ШІ-інтеграції, програмні продукти, автоматизація, казуальні ігри"),
+                   f=[("Напрями", "ШІ-інтеграції, програмні продукти, автоматизація, мобільні застосунки, казуальні ігри"),
                       ("Сайт", f'<a href="{DOMAIN}/">blumixy.store</a>'),
                       ("Пошта", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')],
                    dl="Завантажити", zip="Завантажити всі пресматеріали (ZIP)",
-                   boiler="blumixy — продуктова студія, що проєктує та запускає ПЗ зі ШІ та інтеграції. Поєднуємо чистий дизайн, прагматичну інженерію та вимірюваний результат, а також робимо власні казуальні ігри."),
+                   boiler="blumixy — продуктова студія, що проєктує та запускає ПЗ зі ШІ та інтеграції. Поєднуємо чистий дизайн, прагматичну інженерію та вимірюваний результат, а також робимо власні застосунки та казуальні ігри."),
     }[lang]
     social = '<a href="{0}" rel="me noopener">{1}</a>'
     facts = "".join(f"<dt>{e(a)}</dt><dd>{b}</dd>" for a, b in c["f"])
@@ -865,6 +868,10 @@ def press(lang: str) -> str:
     assets = [("logo.svg", "Logo (SVG)"), ("logo-1024.png", "Logo (PNG, 1024)"),
               ("app-icon-1024.png", "App icon (1024)"), ("social-avatar-1024.png", "Social avatar (1024)"),
               ("twitter-header-1500x500.png", "X header (1500×500)"), ("youtube-banner-2560x1440.png", "YouTube banner (2560×1440)")]
+    if lang == "uk":
+        names = ["Логотип (SVG)", "Логотип (PNG, 1024)", "Іконка (1024)", "Аватар для соцмереж (1024)",
+                 "Обкладинка для X (1500×500)", "Банер для YouTube (2560×1440)"]
+        assets = [(f, n) for (f, _), n in zip(assets, names)]
     figs = "".join(
         f'<li><figure><img src="/press/{f}" alt="{e(n)}" loading="lazy">'
         f'<figcaption><span>{e(n)}</span><a href="/press/{f}" download>{e(c["dl"])}</a></figcaption></figure></li>'
@@ -1186,7 +1193,7 @@ def app_legal(lang: str, key: str) -> str:
 
 def legal(lang: str, key: str) -> str:
     title, desc, sections = LEGAL[key][lang]
-    upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, BUILD_DATE)
+    upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, LEGAL_DATES[key])
     secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
     body = f"""
 <section class="page-head"><div class="wrap prose">
