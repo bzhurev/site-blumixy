@@ -250,6 +250,7 @@ def url(lang: str, key: str) -> str:
         "retsepty": f"{p}/retsepty/",
         "retsepty-privacy": f"{p}/retsepty/privacy.html",
         "retsepty-delete": f"{p}/retsepty/delete-account.html",
+        "motohodyny": f"{p}/motohodyny/",
         "motohodyny-privacy": f"{p}/motohodyny/privacy.html",
     }.get(key) or f"{p}/news/{key}.html"
 
@@ -280,9 +281,15 @@ APP_CARD = {
 }
 
 
-def app_card(lang: str) -> str:
+MOTO_CARD = {
+    "en": ("Start / Stop timer", "Time added by hand", "My generator", ["Today: 4 h 30 min", "Oil change: 12 h left", "Air filter: 38 h left"], "186 engine hours in total"),
+    "uk": ("Таймер Старт / Стоп", "Час вручну", "Мій генератор", ["Сьогодні: 4 год 30 хв", "Мастило: ще 12 год", "Повітряний фільтр: ще 38 год"], "Загалом 186 мотогодин"),
+}
+
+
+def app_card(lang: str, data: dict | None = None) -> str:
     """Small illustration for the home spotlight: inputs merge into one recipe card."""
-    a, b, title, items, meta = APP_CARD[lang]
+    a, b, title, items, meta = (data or APP_CARD)[lang]
     li = "".join(f"<li>{e(i)}</li>" for i in items)
     return (f'<div class="app-demo" aria-hidden="true"><div class="src"><span>{e(a)}</span><span>{e(b)}</span></div>'
             f'<div class="card"><i class="core"></i><b>{e(title)}</b><ul>{li}</ul><small>{e(meta)}</small></div></div>')
@@ -1130,7 +1137,7 @@ APPS_T = {
 
 
 def apps(lang: str) -> str:
-    c, r = APPS_T[lang], RETSEPTY[lang]
+    c, r, m = APPS_T[lang], RETSEPTY[lang], MOTOHODYNY[lang]
     body = f"""
 <section class="page-head"><div class="wrap">
   <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
@@ -1138,6 +1145,8 @@ def apps(lang: str) -> str:
 <section style="padding-bottom:clamp(56px,8vw,104px)"><div class="wrap"><ul class="applist">
   <li><a href="{url(lang, 'retsepty')}"><img src="/assets/apps/retsepty-icon-192.png" alt="" width="88" height="88">
   <div><h2>{e(r["name"])}</h2><p>{e(r["lead"])}</p></div><span class="when">{e(r["status"])}</span></a></li>
+  <li><a href="{url(lang, 'motohodyny')}"><img src="/assets/apps/motohodyny-icon-192.png" alt="" width="88" height="88">
+  <div><h2>{e(m["name"])}</h2><p>{e(m["lead"])}</p></div><span class="when">{e(m["status"])}</span></a></li>
 </ul></div></section>
 """
     return page(lang, "apps", url(lang, "apps"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "apps"))
@@ -1165,6 +1174,61 @@ def retsepty(lang: str) -> str:
 </div></section>
 """
     return page(lang, "apps", url(lang, "retsepty"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "retsepty"))
+
+
+# ---------- Застосунок «Мотогодини»: сторінка ----------
+MOTOHODYNY = {
+    "en": dict(
+        name="Engine Hours", status="Coming soon to Android",
+        desc="Engine Hours is an Android app for generator owners: it counts run hours and reminds you about oil, filters and spark plugs.",
+        lead="Counts how long your generator has run and reminds you when it’s time to change the oil, filters or spark plug.",
+        feats_h="What it does",
+        feats=[
+            ("ai", "Run hours", ["A Start / Stop timer, with a running counter in your notifications", "Forgot to start it? Add the time by hand or fix a run later", "A reminder if you forget to stop the timer"]),
+            ("ux", "Service on time", ["Oil, air and fuel filters, spark plug and your own tasks", "Enter how many hours are left until the next service, and the app counts from there", "Alerts when a service is coming up and when it’s due, by hours or by date"]),
+            ("software", "Several generators", ["Each one has its own icon colour, schedule and service history", "Statistics for the week, month, year and all time"]),
+            ("kitchen", "Your data stays with you", ["No sign-up and no server: everything is kept on your phone", "Save a backup file to Google Drive, Telegram or email"]),
+        ],
+        docs_h="Privacy and your data", docs_p="Short version here, the full document one tap away.",
+        priv_h="Privacy policy",
+        priv=["The app stores only what you enter, on your phone. If Google Backup is on, there is also a copy in your Google account.", "No name, email, phone number or location.", "No ads, no trackers, no selling your data."],
+        priv_b="Read the privacy policy"),
+    "uk": dict(
+        name="Мотогодини", status="Незабаром на Android",
+        desc="«Мотогодини» — застосунок для Android для власників генераторів: рахує мотогодини й нагадує про мастило, фільтри та свічку.",
+        lead="Рахує, скільки відпрацював ваш генератор, і нагадує, коли час міняти мастило, фільтри чи свічку.",
+        feats_h="Що вміє",
+        feats=[
+            ("ai", "Облік мотогодин", ["Таймер «Старт / Стоп» із лічильником у сповіщеннях", "Забули запустити таймер? Додайте час вручну або виправте запуск пізніше", "Нагадування, якщо забули зупинити таймер"]),
+            ("ux", "Обслуговування вчасно", ["Мастило, повітряний і паливний фільтри, свічка та ваші власні роботи", "Вкажіть, скільки годин лишилося до найближчої заміни, і застосунок рахуватиме далі сам", "Сповіщення, коли заміна вже скоро і коли пора: за годинами або за датою"]),
+            ("software", "Кілька генераторів", ["У кожного свій колір іконки, регламент та історія робіт", "Статистика за тиждень, місяць, рік і весь час"]),
+            ("kitchen", "Дані лишаються у вас", ["Без реєстрації та сервера: усе зберігається на вашому телефоні", "Резервну копію можна зберегти файлом на Google Диск, у Telegram чи на пошту"]),
+        ],
+        docs_h="Конфіденційність і ваші дані", docs_p="Тут коротко, а повний документ відкривається одним натиском.",
+        priv_h="Політика конфіденційності",
+        priv=["Застосунок зберігає на телефоні лише те, що ви вводите самі. Якщо увімкнено «Резервне копіювання Google», копія є і у вашому Google-акаунті.", "Без імені, email, номера телефону й геолокації.", "Без реклами, трекерів і продажу даних."],
+        priv_b="Читати політику"),
+}
+
+
+def motohodyny(lang: str) -> str:
+    c = MOTOHODYNY[lang]
+    priv = "".join(f"<li>{e(i)}</li>" for i in c["priv"])
+    body = f"""
+<section class="page-head"><div class="wrap post-hero"><div>
+  <a class="crumb" href="{url(lang, 'apps')}">← {e(APPS_T[lang]["title"])}</a>
+  <div class="app-id app-top"><img src="/assets/apps/motohodyny-icon-192.png" alt="" width="64" height="64"><div><span class="when">{e(c["status"])}</span></div></div>
+  <h1>{e(c["name"])}</h1><p class="lead">{e(c["lead"])}</p>
+</div>{app_card(lang, MOTO_CARD)}</div></section>
+<section class="section"><div class="wrap"><div class="prose">
+  <h2 style="margin-top:0">{e(c["feats_h"])}</h2>{render_blocks([("featurelist", c["feats"])])}
+</div></div></section>
+<section class="section" id="privacy"><div class="wrap">
+  <div class="section-head"><h2>{e(c["docs_h"])}</h2><p>{e(c["docs_p"])}</p></div>
+  <div class="docs"><article><h3>{e(c["priv_h"])}</h3><ul>{priv}</ul><a class="btn" href="{url(lang, 'motohodyny-privacy')}">{e(c["priv_b"])}</a></article></div>
+</div></section>
+"""
+    return page(lang, "apps", url(lang, "motohodyny"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "motohodyny"))
 
 
 # ---------- Застосунок «Мотогодини»: політика конфіденційності (для Google Play) ----------
@@ -1241,8 +1305,8 @@ def app_legal(lang: str, key: str) -> str:
                      ("uk", "retsepty-privacy"): "Політика конфіденційності «Рецептів» →"}[(lang, other)]
         crumb_key, crumb = "retsepty", RETSEPTY[lang]["name"]
         foot = f'<p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>'
-    else:  # apps without their own page yet: back to the apps list
-        crumb_key, crumb = "apps", dict(T[lang]["nav"])["apps"]
+    else:
+        crumb_key, crumb = "motohodyny", MOTOHODYNY[lang]["name"]
         foot = ""
     secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
     body = f"""
@@ -1334,7 +1398,7 @@ def feeds() -> dict[str, str]:
 
 
 def sitemap() -> str:
-    keys = (["home", "about", "services", "apps", "retsepty", "shop", "news", "press", "subscribe", "privacy", "terms"]
+    keys = (["home", "about", "services", "apps", "retsepty", "motohodyny", "shop", "news", "press", "subscribe", "privacy", "terms"]
             + list(APP_LEGAL) + [p["slug"] for p in POSTS])
     out = []
     for k in keys:
@@ -1354,7 +1418,7 @@ def path_to_file(p: str) -> str:
 def main() -> None:
     files: dict[str, str] = {}
     for lg in LANGS:
-        for fn in (home, about, services, apps, retsepty, shop, news_index, press, subscribe):
+        for fn in (home, about, services, apps, retsepty, motohodyny, shop, news_index, press, subscribe):
             key = fn.__name__.replace("news_index", "news")
             files[path_to_file(url(lg, key))] = fn(lg)
         for k in ("privacy", "terms"):
