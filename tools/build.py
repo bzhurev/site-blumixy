@@ -659,11 +659,11 @@ def services(lang: str) -> str:
         "en": dict(title="Services", desc="AI and automation, software delivery, UX/UI and release by blumixy.",
                    h1="Services", lead="From prototype to production: clear scope, a lean stack and quick feedback loops.",
                    how="How a project runs",
-                   cta_h="Start with a short call", cta_p="Send us a few lines about the problem. We’ll reply with questions and a rough plan."),
+                   cta_h="Start with a short call", cta_p="Send us a few lines about the problem. We’ll get back to you, ask a few clarifying questions and suggest several possible solutions."),
         "uk": dict(title="Послуги", desc="ШІ та автоматизація, розробка ПЗ, UX/UI та реліз від blumixy.",
                    h1="Послуги", lead="Від прототипу до продакшну: чіткий обсяг робіт, легкий стек і швидкий зворотний зв’язок.",
                    how="Як іде проєкт",
-                   cta_h="Почнімо з короткої розмови", cta_p="Напишіть кілька рядків про задачу. Ми відповімо питаннями та орієнтовним планом."),
+                   cta_h="Почнімо з короткої розмови", cta_p="Напишіть кілька рядків про задачу. Ми вам відповімо, поставимо кілька уточнювальних питань і запропонуємо кілька варіантів рішення."),
     }[lang]
     offers = "".join(
         f'<article class="offer">{glyph(k)}<div><h3>{e(n)}</h3><p>{e(p)}</p></div>'
