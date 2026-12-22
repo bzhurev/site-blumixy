@@ -43,6 +43,34 @@
   <xhtml:link rel="alternate" hreflang="x-default" href="https://blumixy.store/services.html"/>
 </url>
 <url>
+  <loc>https://blumixy.store/apps/</loc>
+  <lastmod>2026-11-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blumixy.store/apps/"/>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://blumixy.store/uk/apps/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blumixy.store/apps/"/>
+</url>
+<url>
+  <loc>https://blumixy.store/uk/apps/</loc>
+  <lastmod>2026-11-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blumixy.store/apps/"/>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://blumixy.store/uk/apps/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blumixy.store/apps/"/>
+</url>
+<url>
+  <loc>https://blumixy.store/retsepty/</loc>
+  <lastmod>2026-11-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blumixy.store/retsepty/"/>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://blumixy.store/uk/retsepty/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blumixy.store/retsepty/"/>
+</url>
+<url>
+  <loc>https://blumixy.store/uk/retsepty/</loc>
+  <lastmod>2026-11-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blumixy.store/retsepty/"/>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://blumixy.store/uk/retsepty/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blumixy.store/retsepty/"/>
+</url>
+<url>
   <loc>https://blumixy.store/shop.html</loc>
   <lastmod>2026-11-25</lastmod>
   <xhtml:link rel="alternate" hreflang="en" href="https://blumixy.store/shop.html"/>

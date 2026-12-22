@@ -54,14 +54,14 @@ e = html.escape
 # ---------------------------------------------------------------- strings
 T = {
     "en": {
-        "nav": [("about", "About"), ("services", "Services"), ("shop", "Shop"), ("news", "News"), ("press", "Press")],
+        "nav": [("about", "About"), ("services", "Services"), ("apps", "Apps"), ("shop", "Shop"), ("news", "News"), ("press", "Press")],
         "skip": "Skip to content",
         "contact_us": "Email us",
         "see_services": "See services",
         "read_more": "Learn more",
         "foot_studio": "Product studio for AI software, integrations and casual games.",
         "foot_company": "Company", "foot_follow": "Follow", "foot_legal": "Legal",
-        "privacy": "Privacy", "terms": "Terms", "subscribe": "Get updates", "retsepty_privacy": "Retsepty app privacy",
+        "privacy": "Privacy", "terms": "Terms", "subscribe": "Get updates",
         "rights": "All rights reserved.",
         "lang_name": "English",
         "months": ["January", "February", "March", "April", "May", "June", "July",
@@ -70,14 +70,14 @@ T = {
         "all_news": "All news",
     },
     "uk": {
-        "nav": [("about", "Про нас"), ("services", "Послуги"), ("shop", "Магазин"), ("news", "Новини"), ("press", "Преса")],
+        "nav": [("about", "Про нас"), ("services", "Послуги"), ("apps", "Застосунки"), ("shop", "Магазин"), ("news", "Новини"), ("press", "Преса")],
         "skip": "Перейти до змісту",
         "contact_us": "Написати нам",
         "see_services": "Наші послуги",
         "read_more": "Детальніше",
         "foot_studio": "Продуктова студія: ПЗ зі ШІ, інтеграції та казуальні ігри.",
         "foot_company": "Студія", "foot_follow": "Соцмережі", "foot_legal": "Документи",
-        "privacy": "Конфіденційність", "terms": "Умови", "subscribe": "Отримувати новини", "retsepty_privacy": "Конфіденційність «Рецептів»",
+        "privacy": "Конфіденційність", "terms": "Умови", "subscribe": "Отримувати новини",
         "rights": "Усі права захищено.",
         "lang_name": "Українська",
         "months": ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня",
@@ -245,6 +245,8 @@ def url(lang: str, key: str) -> str:
         "subscribe": f"{p}/subscribe.html",
         "privacy": f"{p}/privacy.html",
         "terms": f"{p}/terms.html",
+        "apps": f"{p}/apps/",
+        "retsepty": f"{p}/retsepty/",
         "retsepty-privacy": f"{p}/retsepty/privacy.html",
         "retsepty-delete": f"{p}/retsepty/delete-account.html",
     }.get(key) or f"{p}/news/{key}.html"
@@ -467,8 +469,7 @@ def page(lang: str, key: str, path: str, title: str, desc: str, body: str,
       <div><h2>{e(t["foot_follow"])}</h2><ul>{foot_follow}</ul></div>
       <div><h2>{e(t["foot_legal"])}</h2><ul>
         <li><a href="{url(lang, 'privacy')}">{e(t["privacy"])}</a></li>
-        <li><a href="{url(lang, 'terms')}">{e(t["terms"])}</a></li>
-        <li><a href="{url(lang, 'retsepty-privacy')}">{e(t["retsepty_privacy"])}</a></li></ul></div>
+        <li><a href="{url(lang, 'terms')}">{e(t["terms"])}</a></li></ul></div>
     </div>
     <p class="foot-note">© 2025–{BUILD_DATE.year} blumixy. {e(t["rights"])}</p>
   </div>
@@ -974,7 +975,7 @@ APP_LEGAL = {
                 "The name you type when you start (it can be any name). We don’t ask for an email, phone number or password. Your account is a random key stored on your phone, plus a recovery key shown in the app.",
                 "What you add to the app: links to posts and videos, text you paste, photos of recipes and of dishes you cooked, the recipes themselves, notes, ratings, cooking history, weekly menu, shopping list and your categories.",
                 "Family features: people in your family see the shared recipe book, menu and shopping list, who added or bought an item, who is “in the store” right now, and who cooked a dish.",
-                "Technical data: request time and the network address your phone connects from, kept in short server logs used only to fix errors.",
+                "Technical data: request time and the network address your phone connects from, kept in server logs used only to fix errors.",
                 "On your phone the app keeps a copy of your recipes, covers and shopping list so they work without internet, plus your settings.",
             ]),
             ("Who processes it", [
@@ -1011,7 +1012,7 @@ APP_LEGAL = {
                 "Ім’я, яке ви вводите на початку (можна будь-яке). Ми не просимо email, телефон чи пароль. Ваш акаунт — це випадковий ключ на телефоні та ключ відновлення, який показує застосунок.",
                 "Те, що ви додаєте: посилання на дописи й відео, вставлений текст, фото рецептів і приготованих страв, самі рецепти, нотатки, оцінки, історію приготувань, меню на тиждень, список покупок і ваші категорії.",
                 "Сім’я: учасники вашої сім’ї бачать спільну книгу рецептів, меню і список покупок, хто додав чи купив продукт, хто зараз «у магазині» і хто приготував страву.",
-                "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у коротких журналах сервера лише для пошуку помилок.",
+                "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у журналах сервера лише для пошуку помилок.",
                 "На телефоні застосунок зберігає копію рецептів, обкладинок і списку покупок, щоб вони працювали без інтернету, та ваші налаштування.",
             ]),
             ("Хто обробляє дані", [
@@ -1076,6 +1077,89 @@ APP_LEGAL = {
 }
 
 
+# Сторінка застосунку: опис, а нижче документи. Адреси документів вказані в Google Play — не змінювати.
+RETSEPTY = {
+    "en": dict(
+        name="Retsepty", status="Coming soon to Android",
+        desc="Retsepty is a recipe book for Android that fills itself: recipes from links and photos, a weekly menu and a shared shopping list.",
+        lead="A recipe book that fills itself. Send a link or a photo, and get a recipe with ingredients, steps and a shopping list.",
+        feats_h="What it does",
+        feats=[
+            ("ai", "Recipes from links and photos", ["TikTok, Instagram, YouTube, Threads and cooking sites", "Photos of cookbook pages and handwritten recipes", "Ideas for what to cook from what you have at home"]),
+            ("ux", "Clear quantities", ["Grams with spoons next to them, plus a measuring calculator", "Servings recalculate, even from the amount of a product you have"]),
+            ("software", "Menu and shopping", ["A weekly menu that turns into one shopping list", "One recipe book and list for the whole family"]),
+            ("games", "In the kitchen", ["Cooking mode with timers and voice commands", "Saved recipes open without internet"]),
+        ],
+        docs_h="Privacy and your data", docs_p="Short version here, full documents one tap away.",
+        priv_h="Privacy policy",
+        priv=["No email, phone number or password: just a name, and it can be any name.", "Post texts, recipe photos and product lists are sent to Anthropic (Claude) to read recipes and tidy the shopping list.", "No ads, no trackers, no selling your data."],
+        priv_b="Read the privacy policy",
+        del_h="Delete your account",
+        dele=["In the app: Family tab → Delete account.", f"Without the app: email {APP_EMAIL}.", "If you are the only person in your family, all recipes and photos are deleted too. Otherwise the shared book stays with the others."],
+        del_b="How to delete your account"),
+    "uk": dict(
+        name="Рецепти", status="Незабаром на Android",
+        desc="«Рецепти» — книга рецептів для Android, яка наповнюється сама: рецепти з посилань і фото, меню на тиждень і спільний список покупок.",
+        lead="Книга рецептів, яка наповнюється сама. Надішліть посилання або фото й отримайте рецепт з інгредієнтами, кроками та списком покупок.",
+        feats_h="Що вміє",
+        feats=[
+            ("ai", "Рецепти з посилань і фото", ["TikTok, Instagram, YouTube, Threads і кулінарні сайти", "Фото сторінок з книг і рукописних рецептів", "Ідеї, що приготувати з того, що є вдома"]),
+            ("ux", "Зрозумілі кількості", ["Біля грамів показано ложки, є мірний калькулятор", "Порції перераховуються, навіть від кількості продукту, яка у вас є"]),
+            ("software", "Меню і покупки", ["Меню на тиждень перетворюється на один список покупок", "Одна книга рецептів і один список на всю сім’ю"]),
+            ("games", "На кухні", ["Режим готування з таймерами й голосовими командами", "Збережені рецепти відкриваються без інтернету"]),
+        ],
+        docs_h="Конфіденційність і ваші дані", docs_p="Тут коротко, а повні документи відкриваються одним натиском.",
+        priv_h="Політика конфіденційності",
+        priv=["Без email, телефону й пароля: потрібне лише ім’я, і воно може бути будь-яким.", "Тексти дописів, фото рецептів і списки продуктів передаються Anthropic (Claude), щоб розібрати рецепт і впорядкувати покупки.", "Без реклами, трекерів і продажу даних."],
+        priv_b="Читати політику",
+        del_h="Видалення акаунта",
+        dele=["У застосунку: вкладка «Сім’я» → «Видалити акаунт».", f"Без застосунку: лист на {APP_EMAIL}.", "Якщо ви єдиний у своїй сім’ї, видаляються й усі рецепти та фото. Інакше спільна книга лишається іншим."],
+        del_b="Як видалити акаунт"),
+}
+APPS_T = {
+    "en": dict(title="Apps", desc="Mobile apps by blumixy.", lead="Mobile apps we make ourselves."),
+    "uk": dict(title="Застосунки", desc="Мобільні застосунки від blumixy.", lead="Мобільні застосунки, які ми робимо самі."),
+}
+
+
+def apps(lang: str) -> str:
+    c, r = APPS_T[lang], RETSEPTY[lang]
+    body = f"""
+<section class="page-head"><div class="wrap">
+  <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
+</div></section>
+<section style="padding-bottom:clamp(56px,8vw,104px)"><div class="wrap"><ul class="applist">
+  <li><a href="{url(lang, 'retsepty')}"><img src="/assets/apps/retsepty-icon-192.png" alt="" width="88" height="88">
+  <div><h2>{e(r["name"])}</h2><p>{e(r["lead"])}</p></div><span class="when">{e(r["status"])}</span></a></li>
+</ul></div></section>
+"""
+    return page(lang, "apps", url(lang, "apps"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "apps"))
+
+
+def retsepty(lang: str) -> str:
+    c = RETSEPTY[lang]
+
+    def doc(h: str, items: list, b: str, key: str) -> str:
+        li = "".join(f"<li>{e(i)}</li>" for i in items)
+        return f'<article><h3>{e(h)}</h3><ul>{li}</ul><a class="btn" href="{url(lang, key)}">{e(b)}</a></article>'
+
+    body = f"""
+<section class="page-head"><div class="wrap post-hero"><div>
+  <a class="crumb" href="{url(lang, 'apps')}">← {e(APPS_T[lang]["title"])}</a>
+  <div class="app-id app-top"><img src="/assets/apps/retsepty-icon-192.png" alt="" width="64" height="64"><div><span class="when">{e(c["status"])}</span></div></div>
+  <h1>{e(c["name"])}</h1><p class="lead">{e(c["lead"])}</p>
+</div>{app_card(lang)}</div></section>
+<section class="section"><div class="wrap"><div class="prose">
+  <h2 style="margin-top:0">{e(c["feats_h"])}</h2>{render_blocks([("featurelist", c["feats"])])}
+</div></div></section>
+<section class="section" id="privacy"><div class="wrap">
+  <div class="section-head"><h2>{e(c["docs_h"])}</h2><p>{e(c["docs_p"])}</p></div>
+  <div class="docs">{doc(c["priv_h"], c["priv"], c["priv_b"], "retsepty-privacy")}{doc(c["del_h"], c["dele"], c["del_b"], "retsepty-delete")}</div>
+</div></section>
+"""
+    return page(lang, "apps", url(lang, "retsepty"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "retsepty"))
+
+
 def app_legal(lang: str, key: str) -> str:
     title, desc, sections = APP_LEGAL[key][lang]
     upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATE)
@@ -1087,12 +1171,13 @@ def app_legal(lang: str, key: str) -> str:
     secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
     body = f"""
 <section class="page-head"><div class="wrap prose">
+  <a class="crumb" href="{url(lang, 'retsepty')}">← {e(RETSEPTY[lang]["name"])}</a>
   <h1>{e(title)}</h1><p class="muted" style="margin-top:16px">{e(upd)}</p>
   {secs}
   <p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>
 </div></section>
 """
-    return page(lang, key, url(lang, key), title, desc, body, url("uk" if lang == "en" else "en", key))
+    return page(lang, "apps", url(lang, key), title, desc, body, url("uk" if lang == "en" else "en", key))
 
 
 def legal(lang: str, key: str) -> str:
@@ -1173,7 +1258,7 @@ def feeds() -> dict[str, str]:
 
 
 def sitemap() -> str:
-    keys = (["home", "about", "services", "shop", "news", "press", "subscribe", "privacy", "terms"]
+    keys = (["home", "about", "services", "apps", "retsepty", "shop", "news", "press", "subscribe", "privacy", "terms"]
             + list(APP_LEGAL) + [p["slug"] for p in POSTS])
     out = []
     for k in keys:
@@ -1193,7 +1278,7 @@ def path_to_file(p: str) -> str:
 def main() -> None:
     files: dict[str, str] = {}
     for lg in LANGS:
-        for fn in (home, about, services, shop, news_index, press, subscribe):
+        for fn in (home, about, services, apps, retsepty, shop, news_index, press, subscribe):
             key = fn.__name__.replace("news_index", "news")
             files[path_to_file(url(lg, key))] = fn(lg)
         for k in ("privacy", "terms"):
