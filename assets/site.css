@@ -316,3 +316,10 @@ button[disabled]{opacity:.6;cursor:wait}
 .docs .btn{margin-top:auto}
 @media (max-width:760px){.docs{grid-template-columns:1fr}.applist a{grid-template-columns:64px minmax(0,1fr);gap:8px 18px}.applist .when{grid-column:2}}
 @media (min-width:641px) and (max-width:940px){.site-head .head-row{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;gap:8px 28px}.site-head .menu{order:3;width:100%;margin:0 0 0 -12px}.site-head .lang{margin-left:auto}}
+
+/* phones: Unbounded is very wide, so headings get a smaller size */
+@media (max-width:640px){
+  h1,.post-hero h1{font-size:1.75rem;line-height:1.12}
+  h2{font-size:1.4rem}
+  .page-head{padding-top:36px}
+}
