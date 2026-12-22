@@ -994,6 +994,7 @@ APP_LEGAL = {
             ]),
             ("How long we keep it, and deleting your account", [
                 "We keep your data while your account exists.",
+                "When someone adds a recipe from a public link, our server keeps the parsed recipe for up to 180 days so the same link doesn’t have to be parsed again. This copy has no name, family, notes or edits attached, so it isn’t linked to your account and isn’t removed with it. Recipes from your photos and text are never kept this way.",
                 "Delete your account in the app: Family tab → Delete account. If you are the only person in your family, all recipes, photos, notes, menus, history and the shopping list are deleted immediately. If other people stay in your family, the shared book stays with them and your name is removed from history and lists.",
                 "Without the app: email us — see the link “How to delete your account” below. Deleted data disappears from backups within 30 days.",
             ]),
@@ -1031,6 +1032,7 @@ APP_LEGAL = {
             ]),
             ("Скільки зберігаємо і як видалити акаунт", [
                 "Ми зберігаємо дані, поки існує ваш акаунт.",
+                "Коли хтось додає рецепт із публічного посилання, сервер зберігає розібраний рецепт до 180 днів, щоб не розбирати те саме посилання знову. У цій копії немає імені, сім’ї, нотаток чи правок, тож вона не пов’язана з вашим акаунтом і не видаляється разом із ним. Рецепти з ваших фото й тексту так не зберігаються.",
                 "Видалити акаунт у застосунку: вкладка «Сім’я» → «Видалити акаунт». Якщо ви єдиний у своїй сім’ї, одразу видаляються всі рецепти, фото, нотатки, меню, історія і список покупок. Якщо в сім’ї лишаються інші, спільна книга лишається їм, а ваше ім’я зникає з історії та списків.",
                 "Без застосунку: напишіть нам — дивіться посилання «Як видалити акаунт» нижче. З резервних копій видалені дані зникають протягом 30 днів.",
             ]),
@@ -1055,6 +1057,7 @@ APP_LEGAL = {
             ]),
             ("What may remain", [
                 "Server backups are kept for up to 30 days, after which the deleted data is gone from them too.",
+                "Recipes parsed from public links stay on the server for up to 180 days without any name, family, notes or edits, so the same link isn’t parsed twice.",
                 "Data sent to Anthropic to read a recipe is deleted by Anthropic within 30 days, unless it must be kept longer to enforce its usage policy or by law.",
             ]),
         ]),
@@ -1070,6 +1073,7 @@ APP_LEGAL = {
             ]),
             ("Що може залишитися", [
                 "Резервні копії сервера зберігаються до 30 днів, після чого видалених даних немає і в них.",
+                "Рецепти, розібрані з публічних посилань, лишаються на сервері до 180 днів без імені, сім’ї, нотаток і правок, щоб не розбирати те саме посилання двічі.",
                 "Дані, які передавалися Anthropic для розбору рецепта, Anthropic видаляє протягом 30 днів, крім випадків, коли їх треба зберегти довше через порушення правил використання або вимоги закону.",
             ]),
         ]),
