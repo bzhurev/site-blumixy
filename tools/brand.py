@@ -83,7 +83,7 @@ PIECES = {
     "og-cover.png": (1200, 630, f"""
 <div style="position:absolute;left:84px;top:96px">
   <div class="row" style="--gap:22px"><div style="width:84px">{MARK_SVG}</div><div class="word" style="--fs:76px">blumixy</div></div>
-  <div class="word" style="--fs:46px;margin-top:72px;max-width:640px;line-height:1.12;letter-spacing:-.03em">AI software, integrations and games</div>
+  <div class="word" style="--fs:46px;margin-top:72px;max-width:640px;line-height:1.12;letter-spacing:-.03em">AI software, integrations and mobile apps</div>
   <div class="tag" style="--ts:26px;margin-top:28px">blumixy.store</div>
 </div>
 <div class="tiles" style="--t:92px;right:72px;top:118px">{tiles(['v','','v','','','v','s','v','v','','v','','','v','',''])}</div>"""),
@@ -115,11 +115,11 @@ PIECES = {
 </div>"""),
     "press/twitter-header-1500x500.png": (1500, 500, f"""
 <div class="tiles" style="--t:70px;right:90px;top:70px">{tiles(['v','','v','','','s','','v','v','','v','s','','v','',''])}</div>
-<div style="position:absolute;left:520px;bottom:80px" class="tag"><span style="--ts:30px;font-size:30px">AI software, integrations and games</span></div>"""),
+<div style="position:absolute;left:440px;bottom:80px" class="tag"><span style="--ts:30px;font-size:30px">AI software, integrations and mobile apps</span></div>"""),
     "press/youtube-banner-2560x1440.png": (2560, 1440, f"""
 <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1546px;height:423px;display:flex;align-items:center;justify-content:space-between">
   <div><div class="row" style="--gap:30px"><div style="width:120px">{MARK_SVG}</div><div class="word" style="--fs:110px">blumixy</div></div>
-  <div class="tag" style="--ts:40px;margin-top:30px">AI software, integrations and games</div></div>
+  <div class="tag" style="--ts:40px;margin-top:30px">AI software, integrations and mobile apps</div></div>
   <div class="tiles" style="--t:78px;position:static">{tiles(['v','','v','','','s','','v','v','','v','','','v','','s'])}</div>
 </div>"""),
 }
