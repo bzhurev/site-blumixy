@@ -61,7 +61,7 @@ T = {
         "read_more": "Learn more",
         "foot_studio": "Product studio for AI software, integrations and casual games.",
         "foot_company": "Company", "foot_follow": "Follow", "foot_legal": "Legal",
-        "privacy": "Privacy", "terms": "Terms", "subscribe": "Get updates",
+        "privacy": "Privacy", "terms": "Terms", "subscribe": "Get updates", "retsepty_privacy": "Retsepty app privacy",
         "rights": "All rights reserved.",
         "lang_name": "English",
         "months": ["January", "February", "March", "April", "May", "June", "July",
@@ -77,7 +77,7 @@ T = {
         "read_more": "Детальніше",
         "foot_studio": "Продуктова студія: ПЗ зі ШІ, інтеграції та казуальні ігри.",
         "foot_company": "Студія", "foot_follow": "Соцмережі", "foot_legal": "Документи",
-        "privacy": "Конфіденційність", "terms": "Умови", "subscribe": "Отримувати новини",
+        "privacy": "Конфіденційність", "terms": "Умови", "subscribe": "Отримувати новини", "retsepty_privacy": "Конфіденційність «Рецептів»",
         "rights": "Усі права захищено.",
         "lang_name": "Українська",
         "months": ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня",
@@ -245,6 +245,8 @@ def url(lang: str, key: str) -> str:
         "subscribe": f"{p}/subscribe.html",
         "privacy": f"{p}/privacy.html",
         "terms": f"{p}/terms.html",
+        "retsepty-privacy": f"{p}/retsepty/privacy.html",
+        "retsepty-delete": f"{p}/retsepty/delete-account.html",
     }.get(key) or f"{p}/news/{key}.html"
 
 
@@ -465,7 +467,8 @@ def page(lang: str, key: str, path: str, title: str, desc: str, body: str,
       <div><h2>{e(t["foot_follow"])}</h2><ul>{foot_follow}</ul></div>
       <div><h2>{e(t["foot_legal"])}</h2><ul>
         <li><a href="{url(lang, 'privacy')}">{e(t["privacy"])}</a></li>
-        <li><a href="{url(lang, 'terms')}">{e(t["terms"])}</a></li></ul></div>
+        <li><a href="{url(lang, 'terms')}">{e(t["terms"])}</a></li>
+        <li><a href="{url(lang, 'retsepty-privacy')}">{e(t["retsepty_privacy"])}</a></li></ul></div>
     </div>
     <p class="foot-note">© 2025–{BUILD_DATE.year} blumixy. {e(t["rights"])}</p>
   </div>
@@ -958,6 +961,140 @@ LEGAL = {
 }
 
 
+# ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
+APP_EMAIL = "support@blumixy.store"
+APP_LEGAL_DATE = date(2026, 12, 22)
+APP_LEGAL = {
+    "retsepty-privacy": {
+        "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
+            ("Who we are", [
+                f"Retsepty (“Рецепти”) is an Android recipe app made by blumixy. Questions about your data: {APP_EMAIL}.",
+            ]),
+            ("What we collect", [
+                "The name you type when you start (it can be any name). We don’t ask for an email, phone number or password. Your account is a random key stored on your phone, plus a recovery key shown in the app.",
+                "What you add to the app: links to posts and videos, text you paste, photos of recipes and of dishes you cooked, the recipes themselves, notes, ratings, cooking history, weekly menu, shopping list and your categories.",
+                "Family features: people in your family see the shared recipe book, menu and shopping list, who added or bought an item, who is “in the store” right now, and who cooked a dish.",
+                "Technical data: request time and the network address your phone connects from, kept in short server logs used only to fix errors.",
+                "On your phone the app keeps a copy of your recipes, covers and shopping list so they work without internet, plus your settings.",
+            ]),
+            ("Who processes it", [
+                "Our server stores your recipes, photos and lists. Traffic goes over an encrypted connection through Cloudflare.",
+                "Anthropic (Claude API) turns posts, pages and photos into recipes. To do this we send Anthropic the text of the post or page, a transcript of the video’s audio, recipe photos you add, your shopping list items (to merge duplicates) and the products you list in “What can I cook”. Under Anthropic’s commercial terms this data is not used to train models and is deleted within 30 days, unless it must be kept longer to enforce Anthropic’s usage policy or by law. Please don’t photograph documents or other personal information.",
+                "Video audio is transcribed on our own server, without third-party services. Videos are downloaded from social networks only to read the recipe and are not kept.",
+                "To find a cover photo, the dish name is sent to the open image catalogues Openverse and Wikimedia Commons.",
+                "Voice commands in cooking mode (“next”, “back”) are recognised by your phone’s speech service (for example, Google). The app only receives the text and listens only after you tap the microphone.",
+                "Daily backups of the server are kept for up to 30 days in Google Drive storage that only the developer can access.",
+            ]),
+            ("What we don’t do", [
+                "No ads, no analytics or tracking SDKs, no selling or sharing your data for marketing.",
+            ]),
+            ("Permissions", [
+                "Camera and photos — only when you choose to add a photo. Microphone — only for voice commands in cooking mode. Notifications and alarms — for cooking timers and family updates.",
+            ]),
+            ("How long we keep it, and deleting your account", [
+                "We keep your data while your account exists.",
+                "Delete your account in the app: Family tab → Delete account. If you are the only person in your family, all recipes, photos, notes, menus, history and the shopping list are deleted immediately. If other people stay in your family, the shared book stays with them and your name is removed from history and lists.",
+                "Without the app: email us — see the link “How to delete your account” below. Deleted data disappears from backups within 30 days.",
+            ]),
+            ("Children", [
+                "Retsepty is not intended for children under 13 and we don’t knowingly collect their data.",
+            ]),
+            ("Changes", [
+                "If this policy changes, we’ll update this page and the date above.",
+            ]),
+        ]),
+        "uk": ("Політика конфіденційності «Рецептів»", "Які дані збирає застосунок «Рецепти», навіщо, хто їх обробляє і як їх видалити.", [
+            ("Хто ми", [
+                f"«Рецепти» (Retsepty) — застосунок для Android від blumixy. Питання щодо ваших даних: {APP_EMAIL}.",
+            ]),
+            ("Що ми збираємо", [
+                "Ім’я, яке ви вводите на початку (можна будь-яке). Ми не просимо email, телефон чи пароль. Ваш акаунт — це випадковий ключ на телефоні та ключ відновлення, який показує застосунок.",
+                "Те, що ви додаєте: посилання на дописи й відео, вставлений текст, фото рецептів і приготованих страв, самі рецепти, нотатки, оцінки, історію приготувань, меню на тиждень, список покупок і ваші категорії.",
+                "Сім’я: учасники вашої сім’ї бачать спільну книгу рецептів, меню і список покупок, хто додав чи купив продукт, хто зараз «у магазині» і хто приготував страву.",
+                "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у коротких журналах сервера лише для пошуку помилок.",
+                "На телефоні застосунок зберігає копію рецептів, обкладинок і списку покупок, щоб вони працювали без інтернету, та ваші налаштування.",
+            ]),
+            ("Хто обробляє дані", [
+                "Наш сервер зберігає рецепти, фото і списки. Дані передаються зашифрованим з’єднанням через Cloudflare.",
+                "Anthropic (Claude API) перетворює дописи, сторінки і фото на рецепти. Для цього ми передаємо Anthropic текст допису чи сторінки, розшифровку звуку з відео, фото рецептів, які ви додаєте, продукти зі списку покупок (щоб об’єднати однакові) і продукти, які ви вписуєте в «Що приготувати». За комерційними умовами Anthropic ці дані не використовуються для навчання моделей і видаляються протягом 30 днів, крім випадків, коли їх треба зберегти довше через порушення правил використання або вимоги закону. Будь ласка, не фотографуйте документи чи іншу особисту інформацію.",
+                "Звук із відео розпізнається на нашому сервері, без сторонніх сервісів. Відео завантажуються із соцмереж лише щоб прочитати рецепт і не зберігаються.",
+                "Щоб знайти фото для обкладинки, назва страви надсилається у відкриті каталоги зображень Openverse і Wikimedia Commons.",
+                "Голосові команди в режимі готування («далі», «назад») розпізнає служба мовлення вашого телефона (наприклад, Google). Застосунок отримує лише текст і слухає тільки після натискання на мікрофон.",
+                "Щоденні резервні копії сервера зберігаються до 30 днів у сховищі Google Drive, доступ до якого має лише розробник.",
+            ]),
+            ("Чого ми не робимо", [
+                "Жодної реклами, аналітики чи трекерів, жодного продажу або передачі ваших даних для маркетингу.",
+            ]),
+            ("Дозволи", [
+                "Камера і фото — лише коли ви самі додаєте фото. Мікрофон — лише для голосових команд у режимі готування. Сповіщення і будильники — для таймерів готування і новин від сім’ї.",
+            ]),
+            ("Скільки зберігаємо і як видалити акаунт", [
+                "Ми зберігаємо дані, поки існує ваш акаунт.",
+                "Видалити акаунт у застосунку: вкладка «Сім’я» → «Видалити акаунт». Якщо ви єдиний у своїй сім’ї, одразу видаляються всі рецепти, фото, нотатки, меню, історія і список покупок. Якщо в сім’ї лишаються інші, спільна книга лишається їм, а ваше ім’я зникає з історії та списків.",
+                "Без застосунку: напишіть нам — дивіться посилання «Як видалити акаунт» нижче. З резервних копій видалені дані зникають протягом 30 днів.",
+            ]),
+            ("Діти", [
+                "«Рецепти» не призначені для дітей до 13 років, і ми свідомо не збираємо їхні дані.",
+            ]),
+            ("Зміни", [
+                "Якщо політика зміниться, ми оновимо цю сторінку і дату вгорі.",
+            ]),
+        ]),
+    },
+    "retsepty-delete": {
+        "en": ("Delete your Retsepty account", "How to delete your Retsepty account and data, in the app or by email.", [
+            ("In the app (fastest)", [
+                "Open Retsepty → Family tab → Delete account → Delete forever.",
+                "If you are the only person in your family, everything is deleted immediately: recipes, photos, notes, ratings, cooking history, menu, shopping list and categories.",
+                "If other people stay in your family, your account is deleted and your name is removed from history and lists. The shared recipe book, menu and list stay with the other members.",
+            ]),
+            ("Without the app", [
+                f"Email {APP_EMAIL} with the subject “Delete Retsepty account”. Include the name shown in the app and your family code (Family tab), so we can find the account.",
+                "We delete the account within 7 days and confirm by email. The same rules apply as in the app.",
+            ]),
+            ("What may remain", [
+                "Server backups are kept for up to 30 days, after which the deleted data is gone from them too.",
+                "Data sent to Anthropic to read a recipe is deleted by Anthropic within 30 days, unless it must be kept longer to enforce its usage policy or by law.",
+            ]),
+        ]),
+        "uk": ("Видалення акаунта «Рецептів»", "Як видалити акаунт і дані застосунку «Рецепти» — у застосунку або листом.", [
+            ("У застосунку (найшвидше)", [
+                "Відкрийте «Рецепти» → вкладка «Сім’я» → «Видалити акаунт» → «Видалити назавжди».",
+                "Якщо ви єдиний у своїй сім’ї, одразу видаляється все: рецепти, фото, нотатки, оцінки, історія приготувань, меню, список покупок і категорії.",
+                "Якщо в сім’ї лишаються інші, видаляється ваш акаунт, а ваше ім’я зникає з історії та списків. Спільна книга рецептів, меню і список лишаються іншим учасникам.",
+            ]),
+            ("Без застосунку", [
+                f"Напишіть на {APP_EMAIL} з темою «Видалити акаунт Рецептів». Вкажіть ім’я, яке показує застосунок, і код сім’ї (вкладка «Сім’я»), щоб ми знайшли акаунт.",
+                "Ми видалимо акаунт протягом 7 днів і підтвердимо листом. Діють ті самі правила, що й у застосунку.",
+            ]),
+            ("Що може залишитися", [
+                "Резервні копії сервера зберігаються до 30 днів, після чого видалених даних немає і в них.",
+                "Дані, які передавалися Anthropic для розбору рецепта, Anthropic видаляє протягом 30 днів, крім випадків, коли їх треба зберегти довше через порушення правил використання або вимоги закону.",
+            ]),
+        ]),
+    },
+}
+
+
+def app_legal(lang: str, key: str) -> str:
+    title, desc, sections = APP_LEGAL[key][lang]
+    upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATE)
+    other = "retsepty-delete" if key == "retsepty-privacy" else "retsepty-privacy"
+    link_text = {("en", "retsepty-delete"): "How to delete your account →",
+                 ("uk", "retsepty-delete"): "Як видалити акаунт →",
+                 ("en", "retsepty-privacy"): "Retsepty privacy policy →",
+                 ("uk", "retsepty-privacy"): "Політика конфіденційності «Рецептів» →"}[(lang, other)]
+    secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
+    body = f"""
+<section class="page-head"><div class="wrap prose">
+  <h1>{e(title)}</h1><p class="muted" style="margin-top:16px">{e(upd)}</p>
+  {secs}
+  <p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>
+</div></section>
+"""
+    return page(lang, key, url(lang, key), title, desc, body, url("uk" if lang == "en" else "en", key))
+
+
 def legal(lang: str, key: str) -> str:
     title, desc, sections = LEGAL[key][lang]
     upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, BUILD_DATE)
@@ -1036,7 +1173,8 @@ def feeds() -> dict[str, str]:
 
 
 def sitemap() -> str:
-    keys = ["home", "about", "services", "shop", "news", "press", "subscribe", "privacy", "terms"] + [p["slug"] for p in POSTS]
+    keys = (["home", "about", "services", "shop", "news", "press", "subscribe", "privacy", "terms"]
+            + list(APP_LEGAL) + [p["slug"] for p in POSTS])
     out = []
     for k in keys:
         for lg in LANGS:
@@ -1060,6 +1198,8 @@ def main() -> None:
             files[path_to_file(url(lg, key))] = fn(lg)
         for k in ("privacy", "terms"):
             files[path_to_file(url(lg, k))] = legal(lg, k)
+        for k in APP_LEGAL:
+            files[path_to_file(url(lg, k))] = app_legal(lg, k)
         for p in POSTS:
             files[path_to_file(url(lg, p["slug"]))] = news_post(lg, p)
     files["404.html"] = not_found()
