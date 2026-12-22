@@ -250,6 +250,7 @@ def url(lang: str, key: str) -> str:
         "retsepty": f"{p}/retsepty/",
         "retsepty-privacy": f"{p}/retsepty/privacy.html",
         "retsepty-delete": f"{p}/retsepty/delete-account.html",
+        "motohodyny-privacy": f"{p}/motohodyny/privacy.html",
     }.get(key) or f"{p}/news/{key}.html"
 
 
@@ -966,6 +967,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
+APP_LEGAL_DATES = {"motohodyny-privacy": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1165,21 +1167,90 @@ def retsepty(lang: str) -> str:
     return page(lang, "apps", url(lang, "retsepty"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "retsepty"))
 
 
+# ---------- Застосунок «Мотогодини»: політика конфіденційності (для Google Play) ----------
+APP_LEGAL["motohodyny-privacy"] = {
+    "en": ("Engine Hours privacy policy", "Engine Hours (Мотогодини) keeps your data on your phone. What it stores and how to delete it.", [
+        ("Who we are", [
+            f"Engine Hours (“Мотогодини”) is an Android app made by blumixy for tracking generator run hours and service reminders. Questions: {APP_EMAIL}.",
+        ]),
+        ("What the app stores", [
+            "Only what you enter: your generators (name, icon, colour), run times, service schedules and service history, and your settings.",
+            "This data is stored on your phone only. We have no server for this app and don’t receive your data.",
+            "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
+        ]),
+        ("Backups", [
+            "If Google Backup is turned on in your phone’s settings, Android saves a copy of the app’s data to your Google account and can move it to a new phone. This is managed by Android and Google, not by us, and you can turn it off in the phone’s settings.",
+            "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file goes only where you send it.",
+        ]),
+        ("What we don’t do", [
+            "No ads, no analytics or tracking SDKs, no selling or sharing your data.",
+        ]),
+        ("Permissions", [
+            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders.",
+        ]),
+        ("Deleting your data", [
+            "Delete a generator in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. Copies in your Google backup or in files you saved are deleted from there by you.",
+        ]),
+        ("Children", [
+            "Engine Hours is not intended for children under 13.",
+        ]),
+        ("Changes", [
+            "If this policy changes, we’ll update this page and the date above.",
+        ]),
+    ]),
+    "uk": ("Політика конфіденційності «Мотогодин»", "«Мотогодини» зберігають ваші дані на телефоні. Що саме зберігається і як це видалити.", [
+        ("Хто ми", [
+            f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy для обліку мотогодин генераторів і нагадувань про обслуговування. Питання: {APP_EMAIL}.",
+        ]),
+        ("Що зберігає застосунок", [
+            "Лише те, що ви вводите самі: ваші генератори (назва, іконка, колір), час роботи, регламенти й історію обслуговування, а також налаштування.",
+            "Ці дані зберігаються лише на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
+            "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
+        ]),
+        ("Резервні копії", [
+            "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
+            "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. Файл потрапляє лише туди, куди ви його надішлете.",
+        ]),
+        ("Чого ми не робимо", [
+            "Жодної реклами, аналітики чи трекерів, жодного продажу або передачі ваших даних.",
+        ]),
+        ("Дозволи", [
+            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань.",
+        ]),
+        ("Як видалити дані", [
+            "Видаліть генератор у застосунку, щоб прибрати його разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
+        ]),
+        ("Діти", [
+            "«Мотогодини» не призначені для дітей до 13 років.",
+        ]),
+        ("Зміни", [
+            "Якщо політика зміниться, ми оновимо цю сторінку і дату вгорі.",
+        ]),
+    ]),
+}
+
+
 def app_legal(lang: str, key: str) -> str:
     title, desc, sections = APP_LEGAL[key][lang]
-    upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATE)
-    other = "retsepty-delete" if key == "retsepty-privacy" else "retsepty-privacy"
-    link_text = {("en", "retsepty-delete"): "How to delete your account →",
-                 ("uk", "retsepty-delete"): "Як видалити акаунт →",
-                 ("en", "retsepty-privacy"): "Retsepty privacy policy →",
-                 ("uk", "retsepty-privacy"): "Політика конфіденційності «Рецептів» →"}[(lang, other)]
+    upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATES.get(key, APP_LEGAL_DATE))
+    if key.startswith("retsepty-"):
+        other = "retsepty-delete" if key == "retsepty-privacy" else "retsepty-privacy"
+        link_text = {("en", "retsepty-delete"): "How to delete your account →",
+                     ("uk", "retsepty-delete"): "Як видалити акаунт →",
+                     ("en", "retsepty-privacy"): "Retsepty privacy policy →",
+                     ("uk", "retsepty-privacy"): "Політика конфіденційності «Рецептів» →"}[(lang, other)]
+        crumb_key, crumb = "retsepty", RETSEPTY[lang]["name"]
+        foot = f'<p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>'
+    else:  # apps without their own page yet: back to the apps list
+        crumb_key, crumb = "apps", dict(T[lang]["nav"])["apps"]
+        foot = ""
     secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
     body = f"""
 <section class="page-head"><div class="wrap prose">
-  <a class="crumb" href="{url(lang, 'retsepty')}">← {e(RETSEPTY[lang]["name"])}</a>
+  <a class="crumb" href="{url(lang, crumb_key)}">← {e(crumb)}</a>
   <h1>{e(title)}</h1><p class="muted" style="margin-top:16px">{e(upd)}</p>
   {secs}
-  <p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>
+  {foot}
 </div></section>
 """
     return page(lang, "apps", url(lang, key), title, desc, body, url("uk" if lang == "en" else "en", key))
