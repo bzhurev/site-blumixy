@@ -323,3 +323,8 @@ button[disabled]{opacity:.6;cursor:wait}
   h2{font-size:1.4rem}
   .page-head{padding-top:36px}
 }
+
+/* app icon keeps its shape in the narrow column; the cut-off menu fades to hint that it scrolls */
+.applist img{width:100%;height:auto;aspect-ratio:1}
+@media (max-width:760px){.applist a{align-items:start}}
+@media (max-width:640px){.site-head .menu{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}}
