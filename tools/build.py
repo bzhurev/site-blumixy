@@ -241,15 +241,15 @@ POSTS = [
                 "en": ("Engine Hours", "Coming soon to Android"),
                 "uk": ("Мотогодини", "Незабаром на Android")},
         "en": {
-            "title": "Engine Hours: don’t miss your generator’s next oil change",
-            "summary": "A new app for generator owners. It counts run hours and reminds you about oil, filters and the spark plug. Coming soon to Android.",
-            "lead": "It counts how long your generator has run and tells you when it’s time for service.",
+            "title": "Engine Hours: don’t miss your next oil change",
+            "summary": "A new app for anyone who looks after machines with an engine. It counts run hours and reminds you about oil, filters and the spark plug. Coming soon to Android.",
+            "lead": "It counts how long your machines have run and tells you when it’s time for service.",
             "blocks": [
-                ("p", "Oil and filters in a generator are changed mainly by the hours it has run. When the power goes out often, those hours are easy to lose count of. Engine Hours keeps the count for you: tap Start when you turn the generator on and Stop when you turn it off."),
+                ("p", "Oil and filters in a generator, tiller, mower or tractor are changed mainly by the hours the engine has run, and those hours are easy to lose count of. Engine Hours keeps the count for you: tap Start when you turn the machine on and Stop when you turn it off."),
                 ("h2", "How it works"),
                 ("steps", [
-                    ("Add your generator", "Enter the hours it has already run and how many are left until the next service."),
-                    ("Tap Start and Stop", "While the generator is running, the counter stays in your notifications."),
+                    ("Add your machine", "Enter the hours it has already run and how many are left until the next service."),
+                    ("Tap Start and Stop", "While the machine is running, the counter stays in your notifications."),
                     ("Get a reminder", "The app tells you when a service is coming up and when it’s due."),
                 ]),
                 ("h2", "What’s inside"),
@@ -262,7 +262,7 @@ POSTS = [
                         "Oil, air and fuel filters, spark plug and your own tasks",
                         "Set intervals in hours, and in months too if you need to",
                         "One tap on Done restarts the countdown and adds the work to the history"]),
-                    ("software", "Several generators", [
+                    ("software", "Any number of machines", [
                         "Each one has its own schedule and service history",
                         "Statistics for the week, month, year and all time"]),
                     ("kitchen", "Your data stays with you", [
@@ -273,15 +273,15 @@ POSTS = [
             ],
         },
         "uk": {
-            "title": "Мотогодини: не пропустіть заміну мастила в генераторі",
-            "summary": "Новий застосунок для власників генераторів. Рахує мотогодини й нагадує про мастило, фільтри та свічку. Незабаром на Android.",
-            "lead": "Рахує, скільки відпрацював генератор, і підказує, коли час його обслужити.",
+            "title": "Мотогодини: не пропустіть заміну мастила",
+            "summary": "Новий застосунок для всіх, хто доглядає за технікою з двигуном. Рахує мотогодини й нагадує про мастило, фільтри та свічку. Незабаром на Android.",
+            "lead": "Рахує, скільки відпрацювала ваша техніка, і підказує, коли час її обслужити.",
             "blocks": [
-                ("p", "Мастило й фільтри в генераторі міняють передусім за відпрацьованими годинами. Коли світло вимикають часто, їм легко втратити лік. «Мотогодини» рахують час за вас: увімкнули генератор — натисніть «Старт», вимкнули — «Стоп»."),
+                ("p", "Мастило й фільтри в генераторі, мотоблоці, газонокосарці чи тракторі міняють передусім за відпрацьованими годинами, а їм легко втратити лік. «Мотогодини» рахують час за вас: увімкнули техніку — натисніть «Старт», вимкнули — «Стоп»."),
                 ("h2", "Як це працює"),
                 ("steps", [
-                    ("Додайте генератор", "Вкажіть, скільки годин він уже відпрацював і скільки лишилося до найближчої заміни."),
-                    ("Натискайте «Старт» і «Стоп»", "Поки генератор працює, лічильник видно у сповіщеннях."),
+                    ("Додайте техніку", "Вкажіть, скільки годин вона вже відпрацювала і скільки лишилося до найближчої заміни."),
+                    ("Натискайте «Старт» і «Стоп»", "Поки техніка працює, лічильник видно у сповіщеннях."),
                     ("Отримайте нагадування", "Застосунок підкаже, коли обслуговування вже скоро і коли пора."),
                 ]),
                 ("h2", "Що всередині"),
@@ -294,8 +294,8 @@ POSTS = [
                         "Мастило, повітряний і паливний фільтри, свічка та ваші власні роботи",
                         "Інтервали в годинах, а за потреби ще й у місяцях",
                         "Натиснули «Виконано» — відлік почався заново, а робота записана в історію"]),
-                    ("software", "Кілька генераторів", [
-                        "У кожного свій регламент та історія робіт",
+                    ("software", "Будь-яка кількість техніки", [
+                        "У кожної одиниці свій регламент та історія робіт",
                         "Статистика за тиждень, місяць, рік і весь час"]),
                     ("kitchen", "Дані лишаються у вас", [
                         "Без реєстрації, реклами й нашого сервера",
@@ -358,8 +358,8 @@ APP_CARD = {
 
 
 MOTO_CARD = {
-    "en": ("Start / Stop timer", "Time added by hand", "My generator", ["Today: 4 h 30 min", "Oil change: 12 h left", "Air filter: 38 h left"], "186 engine hours in total"),
-    "uk": ("Таймер Старт / Стоп", "Час вручну", "Мій генератор", ["Сьогодні: 4 год 30 хв", "Мастило: ще 12 год", "Повітряний фільтр: ще 38 год"], "Загалом 186 мотогодин"),
+    "en": ("Start / Stop timer", "Time added by hand", "My tiller", ["Today: 4 h 30 min", "Oil change: 12 h left", "Air filter: 38 h left"], "186 engine hours in total"),
+    "uk": ("Таймер Старт / Стоп", "Час вручну", "Мій мотоблок", ["Сьогодні: 4 год 30 хв", "Мастило: ще 12 год", "Повітряний фільтр: ще 38 год"], "Загалом 186 мотогодин"),
 }
 
 
@@ -1256,13 +1256,13 @@ def retsepty(lang: str) -> str:
 MOTOHODYNY = {
     "en": dict(
         name="Engine Hours", status="Coming soon to Android",
-        desc="Engine Hours is an Android app for generator owners: it counts run hours and reminds you about oil, filters and spark plugs.",
-        lead="Counts how long your generator has run and reminds you when it’s time to change the oil, filters or spark plug.",
+        desc="Engine Hours is an Android app for generators, tillers, mowers and any other machine with an engine: it counts run hours and reminds you about oil, filters and spark plugs.",
+        lead="For generators, tillers, mowers, tractors and other machines. Counts how long each one has run and reminds you when it’s time to change the oil, filters or spark plug.",
         feats_h="What it does",
         feats=[
             ("ai", "Run hours", ["A Start / Stop timer, with a running counter in your notifications", "Forgot to start it? Add the time by hand or fix a run later", "A reminder if you forget to stop the timer"]),
             ("ux", "Service on time", ["Oil, air and fuel filters, spark plug and your own tasks", "Enter how many hours are left until the next service, and the app counts from there", "Alerts when a service is coming up and when it’s due, by hours or by date"]),
-            ("software", "Several generators", ["Each one has its own icon colour, schedule and service history", "Statistics for the week, month, year and all time"]),
+            ("software", "Any number of machines", ["Each one has its own icon colour, schedule and service history", "Statistics for the week, month, year and all time"]),
             ("kitchen", "Your data stays with you", ["No sign-up and no server: everything is kept on your phone", "Save a backup file to Google Drive, Telegram or email"]),
         ],
         docs_h="Privacy and terms", docs_p="Short version here, full documents one tap away.",
@@ -1270,17 +1270,17 @@ MOTOHODYNY = {
         priv=["The app stores only what you enter, on your phone. If Google Backup is on, there is also a copy in your Google account.", "No name, email, phone number or location.", "No ads, no trackers, no selling your data."],
         priv_b="Read the privacy policy",
         terms_h="Terms of use",
-        terms=["Reminders are a helper: take service intervals from your generator’s manual.", "We have no copy of your data, so save a backup from time to time."],
+        terms=["Reminders are a helper: take service intervals from your machine’s manual.", "We have no copy of your data, so save a backup from time to time."],
         terms_b="Read the terms"),
     "uk": dict(
         name="Мотогодини", status="Незабаром на Android",
-        desc="«Мотогодини» — застосунок для Android для власників генераторів: рахує мотогодини й нагадує про мастило, фільтри та свічку.",
-        lead="Рахує, скільки відпрацював ваш генератор, і нагадує, коли час міняти мастило, фільтри чи свічку.",
+        desc="«Мотогодини» — застосунок для Android для генераторів, мотоблоків, газонокосарок та іншої техніки з двигуном: рахує мотогодини й нагадує про мастило, фільтри та свічку.",
+        lead="Для генератора, мотоблока, газонокосарки, трактора та іншої техніки. Рахує, скільки вона відпрацювала, і нагадує, коли час міняти мастило, фільтри чи свічку.",
         feats_h="Що вміє",
         feats=[
             ("ai", "Облік мотогодин", ["Таймер «Старт / Стоп» із лічильником у сповіщеннях", "Забули запустити таймер? Додайте час вручну або виправте запуск пізніше", "Нагадування, якщо забули зупинити таймер"]),
             ("ux", "Обслуговування вчасно", ["Мастило, повітряний і паливний фільтри, свічка та ваші власні роботи", "Вкажіть, скільки годин лишилося до найближчої заміни, і застосунок рахуватиме далі сам", "Сповіщення, коли заміна вже скоро і коли пора: за годинами або за датою"]),
-            ("software", "Кілька генераторів", ["У кожного свій колір іконки, регламент та історія робіт", "Статистика за тиждень, місяць, рік і весь час"]),
+            ("software", "Будь-яка кількість техніки", ["У кожної одиниці свій колір іконки, регламент та історія робіт", "Статистика за тиждень, місяць, рік і весь час"]),
             ("kitchen", "Дані лишаються у вас", ["Без реєстрації та сервера: усе зберігається на вашому телефоні", "Резервну копію можна зберегти файлом на Google Диск, у Telegram чи на пошту"]),
         ],
         docs_h="Конфіденційність та умови", docs_p="Тут коротко, а повні документи відкриваються одним натиском.",
@@ -1288,7 +1288,7 @@ MOTOHODYNY = {
         priv=["Застосунок зберігає на телефоні лише те, що ви вводите самі. Якщо увімкнено «Резервне копіювання Google», копія є і у вашому Google-акаунті.", "Без імені, email, номера телефону й геолокації.", "Без реклами, трекерів і продажу даних."],
         priv_b="Читати політику",
         terms_h="Умови користування",
-        terms=["Нагадування — це підказка: інтервали беріть з інструкції до вашого генератора.", "Копії ваших даних у нас немає, тож час від часу зберігайте резервну копію."],
+        terms=["Нагадування — це підказка: інтервали беріть з інструкції до вашої техніки.", "Копії ваших даних у нас немає, тож час від часу зберігайте резервну копію."],
         terms_b="Читати умови"),
 }
 
@@ -1321,10 +1321,10 @@ def motohodyny(lang: str) -> str:
 APP_LEGAL["motohodyny-privacy"] = {
     "en": ("Engine Hours privacy policy", "Engine Hours (Мотогодини) keeps your data on your phone. What it stores and how to delete it.", [
         ("Who we are", [
-            f"Engine Hours (“Мотогодини”) is an Android app made by blumixy for tracking generator run hours and service reminders. Questions: {APP_EMAIL}.",
+            f"Engine Hours (“Мотогодини”) is an Android app made by blumixy for tracking the run hours of machines and service reminders. Questions: {APP_EMAIL}.",
         ]),
         ("What the app stores", [
-            "Only what you enter: your generators (name, icon, colour), run times, service schedules and service history, and your settings.",
+            "Only what you enter: your machines (name, icon, colour), run times, service schedules and service history, and your settings.",
             "This data is stored on your phone only. We have no server for this app and don’t receive your data.",
             "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
         ]),
@@ -1339,7 +1339,7 @@ APP_LEGAL["motohodyny-privacy"] = {
             "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders.",
         ]),
         ("Deleting your data", [
-            "Delete a generator in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. Copies in your Google backup or in files you saved are deleted from there by you.",
+            "Delete a machine in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. Copies in your Google backup or in files you saved are deleted from there by you.",
         ]),
         ("Children", [
             "Engine Hours is not intended for children under 13.",
@@ -1350,10 +1350,10 @@ APP_LEGAL["motohodyny-privacy"] = {
     ]),
     "uk": ("Політика конфіденційності «Мотогодин»", "«Мотогодини» зберігають ваші дані на телефоні. Що саме зберігається і як це видалити.", [
         ("Хто ми", [
-            f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy для обліку мотогодин генераторів і нагадувань про обслуговування. Питання: {APP_EMAIL}.",
+            f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy для обліку мотогодин техніки й нагадувань про обслуговування. Питання: {APP_EMAIL}.",
         ]),
         ("Що зберігає застосунок", [
-            "Лише те, що ви вводите самі: ваші генератори (назва, іконка, колір), час роботи, регламенти й історію обслуговування, а також налаштування.",
+            "Лише те, що ви вводите самі: ваша техніка (назва, іконка, колір), час роботи, регламенти й історію обслуговування, а також налаштування.",
             "Ці дані зберігаються лише на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
             "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
         ]),
@@ -1368,7 +1368,7 @@ APP_LEGAL["motohodyny-privacy"] = {
             "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань.",
         ]),
         ("Як видалити дані", [
-            "Видаліть генератор у застосунку, щоб прибрати його разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
+            "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
         ]),
         ("Діти", [
             "«Мотогодини» не призначені для дітей до 13 років.",
@@ -1386,10 +1386,10 @@ APP_LEGAL["motohodyny-terms"] = {
             f"Engine Hours (“Мотогодини”) is an Android app made by blumixy. By using the app you agree to these terms. Questions: {APP_EMAIL}.",
         ]),
         ("What the app is for", [
-            "The app helps you track how long your generators have run and reminds you about service. It works only with what you enter: it is not connected to the generator and does not check its condition.",
+            "The app helps you track how long your machines have run and reminds you about service. It works only with what you enter: it is not connected to the machine and does not check its condition.",
         ]),
         ("Reminders are a helper, not a manual", [
-            "Take service intervals, oil grades and safety rules from your generator’s manual. If the app and the manual differ, follow the manual.",
+            "Take service intervals, oil grades and safety rules from your machine’s manual. If the app and the manual differ, follow the manual.",
             "A reminder can be late or not appear at all, for example if notifications are turned off, the phone is off or the system limits the app to save battery. Don’t rely on the app alone for service that matters.",
         ]),
         ("Your data and backups", [
@@ -1397,12 +1397,12 @@ APP_LEGAL["motohodyny-terms"] = {
             "How data is handled is described in the privacy policy, linked below.",
         ]),
         ("Using the app", [
-            "You may use the app for your own needs and at work, for any number of generators.",
+            "You may use the app for your own needs and at work, and add any number of machines.",
             "Please don’t resell the app, pass it off as your own or publish modified copies of it.",
         ]),
         ("Responsibility", [
             "We try to keep the app accurate and reliable, but we provide it as is and can’t promise it will work without errors.",
-            "As far as the law allows, we are not responsible for generator breakdowns, lost data or other losses connected with using the app. This does not limit the rights the law gives you as a consumer.",
+            "As far as the law allows, we are not responsible for machine breakdowns, lost data or other losses connected with using the app. This does not limit the rights the law gives you as a consumer.",
         ]),
         ("Changes", [
             "We may update the app and these terms. When the terms change, we’ll update this page and the date above.",
@@ -1413,10 +1413,10 @@ APP_LEGAL["motohodyny-terms"] = {
             f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy. Користуючись ним, ви погоджуєтеся з цими умовами. Питання: {APP_EMAIL}.",
         ]),
         ("Для чого застосунок", [
-            "Застосунок допомагає рахувати, скільки відпрацювали ваші генератори, і нагадує про обслуговування. Він працює лише з тим, що ви вводите: до генератора не підключається і його стан не перевіряє.",
+            "Застосунок допомагає рахувати, скільки відпрацювала ваша техніка, і нагадує про обслуговування. Він працює лише з тим, що ви вводите: до техніки не підключається і її стан не перевіряє.",
         ]),
         ("Нагадування не замінюють інструкцію", [
-            "Інтервали обслуговування, марку мастила й правила безпеки беріть з інструкції до вашого генератора. Якщо застосунок та інструкція розходяться, дотримуйтеся інструкції.",
+            "Інтервали обслуговування, марку мастила й правила безпеки беріть з інструкції до вашої техніки. Якщо застосунок та інструкція розходяться, дотримуйтеся інструкції.",
             "Нагадування може запізнитися або не прийти зовсім: наприклад, якщо сповіщення вимкнені, телефон вимкнений або система обмежує застосунок, щоб заощадити заряд. Не покладайтеся лише на застосунок, коли обслуговування важливе.",
         ]),
         ("Ваші дані й резервні копії", [
@@ -1424,12 +1424,12 @@ APP_LEGAL["motohodyny-terms"] = {
             "Як обробляються дані, описано в політиці конфіденційності, посилання на неї нижче.",
         ]),
         ("Користування застосунком", [
-            "Застосунком можна користуватися для власних потреб і на роботі, з будь-якою кількістю генераторів.",
+            "Застосунком можна користуватися для власних потреб і на роботі. Можна додати будь-яку кількість техніки.",
             "Просимо не перепродавати застосунок, не видавати його за свій і не поширювати змінені копії.",
         ]),
         ("Відповідальність", [
             "Ми намагаємося, щоб застосунок працював точно й надійно, але надаємо його «як є» і не можемо обіцяти роботу без помилок.",
-            "Наскільки це дозволяє закон, ми не відповідаємо за поломки генератора, втрату даних чи інші збитки, пов’язані з користуванням застосунком. Це не обмежує прав, які закон дає вам як споживачу.",
+            "Наскільки це дозволяє закон, ми не відповідаємо за поломки техніки, втрату даних чи інші збитки, пов’язані з користуванням застосунком. Це не обмежує прав, які закон дає вам як споживачу.",
         ]),
         ("Зміни", [
             "Ми можемо оновлювати застосунок і ці умови. Якщо умови зміняться, ми оновимо цю сторінку і дату вгорі.",
