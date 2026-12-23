@@ -1061,7 +1061,8 @@ APP_LEGAL = {
                 "The name you type when you start (it can be any name). We don’t ask for an email, phone number or password. Your account is a random key stored on your phone, plus a recovery key shown in the app.",
                 "What you add to the app: links to posts and videos, text you paste, photos of recipes and of dishes you cooked, the recipes themselves, notes, ratings, cooking history, weekly menu, shopping list and your categories.",
                 "Family features: people in your family see the shared recipe book, menu and shopping list, who added or bought an item, who is “in the store” right now, and who cooked a dish.",
-                "Technical data: request time and the network address your phone connects from, kept in server logs used only to fix errors.",
+                "Technical data: request time and the network address your phone connects from, kept in server logs used only to fix errors. For up to a day the server also counts, in memory only, new accounts and wrong codes from one network address, to stop abuse.",
+                "Reports: if you report a recipe, we get the reason, your comment and a copy of that recipe. We use them only to review the report and improve recipes.",
                 "On your phone the app keeps a copy of your recipes, covers and shopping list so they work without internet, plus your settings.",
             ]),
             ("Who processes it", [
@@ -1080,7 +1081,7 @@ APP_LEGAL = {
                 "Camera and photos — only when you choose to add a photo. Microphone — only for voice commands in cooking mode. Notifications and alarms — for cooking timers and family updates.",
             ]),
             ("How long we keep it, and deleting your account", [
-                "We keep your data while your account exists.",
+                "We keep your data while your account exists. Reports are kept for up to 90 days and are deleted with your account.",
                 "When someone adds a recipe from a public link, our server keeps the parsed recipe for up to 180 days so the same link doesn’t have to be parsed again. This copy has no name, family, notes or edits attached, so it isn’t linked to your account and isn’t removed with it. Recipes from your photos and text are never kept this way.",
                 "Delete your account in the app: Family tab → Delete account. If you are the only person in your family, all recipes, photos, notes, menus, history and the shopping list are deleted immediately. If other people stay in your family, the shared book stays with them and your name is removed from history and lists.",
                 "Without the app: email us — see the link “How to delete your account” below. Deleted data disappears from backups within 30 days.",
@@ -1100,7 +1101,8 @@ APP_LEGAL = {
                 "Ім’я, яке ви вводите на початку (можна будь-яке). Ми не просимо email, телефон чи пароль. Ваш акаунт — це випадковий ключ на телефоні та ключ відновлення, який показує застосунок.",
                 "Те, що ви додаєте: посилання на дописи й відео, вставлений текст, фото рецептів і приготованих страв, самі рецепти, нотатки, оцінки, історію приготувань, меню на тиждень, список покупок і ваші категорії.",
                 "Сім’я: учасники вашої сім’ї бачать спільну книгу рецептів, меню і список покупок, хто додав чи купив продукт, хто зараз «у магазині» і хто приготував страву.",
-                "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у журналах сервера лише для пошуку помилок.",
+                "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у журналах сервера лише для пошуку помилок. Щоб зупинити зловживання, сервер також до доби рахує, лише в пам’яті, нові акаунти й неправильні коди з однієї мережевої адреси.",
+                "Скарги: якщо ви скаржитеся на рецепт, ми отримуємо причину, ваш коментар і копію цього рецепта. Використовуємо їх лише щоб розглянути скаргу і покращити рецепти.",
                 "На телефоні застосунок зберігає копію рецептів, обкладинок і списку покупок, щоб вони працювали без інтернету, та ваші налаштування.",
             ]),
             ("Хто обробляє дані", [
@@ -1119,7 +1121,7 @@ APP_LEGAL = {
                 "Камера і фото — лише коли ви самі додаєте фото. Мікрофон — лише для голосових команд у режимі готування. Сповіщення і будильники — для таймерів готування і новин від сім’ї.",
             ]),
             ("Скільки зберігаємо і як видалити акаунт", [
-                "Ми зберігаємо дані, поки існує ваш акаунт.",
+                "Ми зберігаємо дані, поки існує ваш акаунт. Скарги зберігаються до 90 днів і видаляються разом з акаунтом.",
                 "Коли хтось додає рецепт із публічного посилання, сервер зберігає розібраний рецепт до 180 днів, щоб не розбирати те саме посилання знову. У цій копії немає імені, сім’ї, нотаток чи правок, тож вона не пов’язана з вашим акаунтом і не видаляється разом із ним. Рецепти з ваших фото й тексту так не зберігаються.",
                 "Видалити акаунт у застосунку: вкладка «Сім’я» → «Видалити акаунт». Якщо ви єдиний у своїй сім’ї, одразу видаляються всі рецепти, фото, нотатки, меню, історія і список покупок. Якщо в сім’ї лишаються інші, спільна книга лишається їм, а ваше ім’я зникає з історії та списків.",
                 "Без застосунку: напишіть нам — дивіться посилання «Як видалити акаунт» нижче. З резервних копій видалені дані зникають протягом 30 днів.",
