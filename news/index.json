@@ -5,6 +5,13 @@
   "feed_url": "https://blumixy.store/news/index.json",
   "items": [
     {
+      "id": "https://blumixy.store/news/motohodyny-launch.html",
+      "url": "https://blumixy.store/news/motohodyny-launch.html",
+      "title": "Engine Hours: don’t miss your generator’s next oil change",
+      "content_text": "A new app for generator owners. It counts run hours and reminds you about oil, filters and the spark plug. Coming soon to Android.",
+      "date_published": "2026-12-23T12:00:00Z"
+    },
+    {
       "id": "https://blumixy.store/news/retsepty-launch.html",
       "url": "https://blumixy.store/news/retsepty-launch.html",
       "title": "Retsepty: your recipe book that fills itself",

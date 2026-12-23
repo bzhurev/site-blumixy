@@ -6,7 +6,14 @@
   <atom:link href="https://blumixy.store/news/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Company updates, releases and devlogs</description>
   <language>en</language>
-  <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Engine Hours: don’t miss your generator’s next oil change</title>
+    <link>https://blumixy.store/news/motohodyny-launch.html</link>
+    <guid isPermaLink="true">https://blumixy.store/news/motohodyny-launch.html</guid>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+    <description>A new app for generator owners. It counts run hours and reminds you about oil, filters and the spark plug. Coming soon to Android.</description>
+  </item>
   <item>
     <title>Retsepty: your recipe book that fills itself</title>
     <link>https://blumixy.store/news/retsepty-launch.html</link>

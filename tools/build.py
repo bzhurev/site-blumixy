@@ -230,6 +230,81 @@ POSTS = [
             ],
         },
     },
+    # Home page spotlight shows POSTS[0]; the news list sorts by date.
+    {
+        "slug": "motohodyny-launch",
+        "date": date(2026, 12, 23),
+        "og": "/news/motohodyny-og.png",
+        "hero": True,
+        "card": "motohodyny",
+        "app": {"icon": "/assets/apps/motohodyny-icon-512.png",
+                "en": ("Engine Hours", "Coming soon to Android"),
+                "uk": ("Мотогодини", "Незабаром на Android")},
+        "en": {
+            "title": "Engine Hours: don’t miss your generator’s next oil change",
+            "summary": "A new app for generator owners. It counts run hours and reminds you about oil, filters and the spark plug. Coming soon to Android.",
+            "lead": "It counts how long your generator has run and tells you when it’s time for service.",
+            "blocks": [
+                ("p", "Oil and filters in a generator are changed mainly by the hours it has run. When the power goes out often, those hours are easy to lose count of. Engine Hours keeps the count for you: tap Start when you turn the generator on and Stop when you turn it off."),
+                ("h2", "How it works"),
+                ("steps", [
+                    ("Add your generator", "Enter the hours it has already run and how many are left until the next service."),
+                    ("Tap Start and Stop", "While the generator is running, the counter stays in your notifications."),
+                    ("Get a reminder", "The app tells you when a service is coming up and when it’s due."),
+                ]),
+                ("h2", "What’s inside"),
+                ("featurelist", [
+                    ("ai", "If you forgot the timer", [
+                        "Add the time by hand: 4 hours 30 minutes, or from one time to another",
+                        "Fix the start or stop time of any run",
+                        "Get a reminder if the timer has been running for too long"]),
+                    ("ux", "Service schedule", [
+                        "Oil, air and fuel filters, spark plug and your own tasks",
+                        "Set intervals in hours, and in months too if you need to",
+                        "One tap on Done restarts the countdown and adds the work to the history"]),
+                    ("software", "Several generators", [
+                        "Each one has its own schedule and service history",
+                        "Statistics for the week, month, year and all time"]),
+                    ("kitchen", "Your data stays with you", [
+                        "No sign-up, no ads, no server of ours",
+                        "Save a backup file to Google Drive, Telegram or email"]),
+                ]),
+                ("cta", ("Be the first to try it", "Engine Hours is coming soon to Android, in English and Ukrainian. Follow us to hear about the launch.")),
+            ],
+        },
+        "uk": {
+            "title": "Мотогодини: не пропустіть заміну мастила в генераторі",
+            "summary": "Новий застосунок для власників генераторів. Рахує мотогодини й нагадує про мастило, фільтри та свічку. Незабаром на Android.",
+            "lead": "Рахує, скільки відпрацював генератор, і підказує, коли час його обслужити.",
+            "blocks": [
+                ("p", "Мастило й фільтри в генераторі міняють передусім за відпрацьованими годинами. Коли світло вимикають часто, їм легко втратити лік. «Мотогодини» рахують час за вас: увімкнули генератор — натисніть «Старт», вимкнули — «Стоп»."),
+                ("h2", "Як це працює"),
+                ("steps", [
+                    ("Додайте генератор", "Вкажіть, скільки годин він уже відпрацював і скільки лишилося до найближчої заміни."),
+                    ("Натискайте «Старт» і «Стоп»", "Поки генератор працює, лічильник видно у сповіщеннях."),
+                    ("Отримайте нагадування", "Застосунок підкаже, коли обслуговування вже скоро і коли пора."),
+                ]),
+                ("h2", "Що всередині"),
+                ("featurelist", [
+                    ("ai", "Якщо забули про таймер", [
+                        "Додайте час вручну: 4 години 30 хвилин або «з … до …»",
+                        "Виправте час запуску чи зупинки",
+                        "Отримайте нагадування, якщо таймер іде надто довго"]),
+                    ("ux", "Регламент обслуговування", [
+                        "Мастило, повітряний і паливний фільтри, свічка та ваші власні роботи",
+                        "Інтервали в годинах, а за потреби ще й у місяцях",
+                        "Натиснули «Виконано» — відлік почався заново, а робота записана в історію"]),
+                    ("software", "Кілька генераторів", [
+                        "У кожного свій регламент та історія робіт",
+                        "Статистика за тиждень, місяць, рік і весь час"]),
+                    ("kitchen", "Дані лишаються у вас", [
+                        "Без реєстрації, реклами й нашого сервера",
+                        "Резервну копію можна зберегти файлом на Google Диск, у Telegram чи на пошту"]),
+                ]),
+                ("cta", ("Спробуйте першими", "«Мотогодини» незабаром вийдуть на Android українською та англійською. Стежте за нами, щоб дізнатися про запуск.")),
+            ],
+        },
+    },
 ]
 
 
@@ -252,6 +327,7 @@ def url(lang: str, key: str) -> str:
         "retsepty-delete": f"{p}/retsepty/delete-account.html",
         "motohodyny": f"{p}/motohodyny/",
         "motohodyny-privacy": f"{p}/motohodyny/privacy.html",
+        "motohodyny-terms": f"{p}/motohodyny/terms.html",
     }.get(key) or f"{p}/news/{key}.html"
 
 
@@ -834,7 +910,7 @@ def news_post(lang: str, p: dict) -> str:
   {app_id(p, lang)}
   <h1>{e(c["title"])}</h1>
   <p class="lead">{e(c["lead"])}</p>
-</div>{app_card(lang) if p.get('hero') else ''}</div></section>
+</div>{app_card(lang, MOTO_CARD if p.get('card') == 'motohodyny' else None) if p.get('hero') else ''}</div></section>
 <div class="wrap"><div class="prose post-body">
   {paras}
   {'' if any(k == 'cta' for k, _ in c.get('blocks', [])) else social_list()}
@@ -974,7 +1050,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
-APP_LEGAL_DATES = {"motohodyny-privacy": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
+APP_LEGAL_DATES = {"motohodyny-privacy": date(2026, 12, 23), "motohodyny-terms": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1189,10 +1265,13 @@ MOTOHODYNY = {
             ("software", "Several generators", ["Each one has its own icon colour, schedule and service history", "Statistics for the week, month, year and all time"]),
             ("kitchen", "Your data stays with you", ["No sign-up and no server: everything is kept on your phone", "Save a backup file to Google Drive, Telegram or email"]),
         ],
-        docs_h="Privacy and your data", docs_p="Short version here, the full document one tap away.",
+        docs_h="Privacy and terms", docs_p="Short version here, full documents one tap away.",
         priv_h="Privacy policy",
         priv=["The app stores only what you enter, on your phone. If Google Backup is on, there is also a copy in your Google account.", "No name, email, phone number or location.", "No ads, no trackers, no selling your data."],
-        priv_b="Read the privacy policy"),
+        priv_b="Read the privacy policy",
+        terms_h="Terms of use",
+        terms=["Reminders are a helper: take service intervals from your generator’s manual.", "We have no copy of your data, so save a backup from time to time."],
+        terms_b="Read the terms"),
     "uk": dict(
         name="Мотогодини", status="Незабаром на Android",
         desc="«Мотогодини» — застосунок для Android для власників генераторів: рахує мотогодини й нагадує про мастило, фільтри та свічку.",
@@ -1204,16 +1283,23 @@ MOTOHODYNY = {
             ("software", "Кілька генераторів", ["У кожного свій колір іконки, регламент та історія робіт", "Статистика за тиждень, місяць, рік і весь час"]),
             ("kitchen", "Дані лишаються у вас", ["Без реєстрації та сервера: усе зберігається на вашому телефоні", "Резервну копію можна зберегти файлом на Google Диск, у Telegram чи на пошту"]),
         ],
-        docs_h="Конфіденційність і ваші дані", docs_p="Тут коротко, а повний документ відкривається одним натиском.",
+        docs_h="Конфіденційність та умови", docs_p="Тут коротко, а повні документи відкриваються одним натиском.",
         priv_h="Політика конфіденційності",
         priv=["Застосунок зберігає на телефоні лише те, що ви вводите самі. Якщо увімкнено «Резервне копіювання Google», копія є і у вашому Google-акаунті.", "Без імені, email, номера телефону й геолокації.", "Без реклами, трекерів і продажу даних."],
-        priv_b="Читати політику"),
+        priv_b="Читати політику",
+        terms_h="Умови користування",
+        terms=["Нагадування — це підказка: інтервали беріть з інструкції до вашого генератора.", "Копії ваших даних у нас немає, тож час від часу зберігайте резервну копію."],
+        terms_b="Читати умови"),
 }
 
 
 def motohodyny(lang: str) -> str:
     c = MOTOHODYNY[lang]
-    priv = "".join(f"<li>{e(i)}</li>" for i in c["priv"])
+
+    def doc(k: str, key: str) -> str:
+        li = "".join(f"<li>{e(i)}</li>" for i in c[k])
+        return f'<article><h3>{e(c[k + "_h"])}</h3><ul>{li}</ul><a class="btn" href="{url(lang, key)}">{e(c[k + "_b"])}</a></article>'
+
     body = f"""
 <section class="page-head"><div class="wrap post-hero"><div>
   <a class="crumb" href="{url(lang, 'apps')}">← {e(APPS_T[lang]["title"])}</a>
@@ -1225,7 +1311,7 @@ def motohodyny(lang: str) -> str:
 </div></div></section>
 <section class="section" id="privacy"><div class="wrap">
   <div class="section-head"><h2>{e(c["docs_h"])}</h2><p>{e(c["docs_p"])}</p></div>
-  <div class="docs"><article><h3>{e(c["priv_h"])}</h3><ul>{priv}</ul><a class="btn" href="{url(lang, 'motohodyny-privacy')}">{e(c["priv_b"])}</a></article></div>
+  <div class="docs">{doc("priv", "motohodyny-privacy")}{doc("terms", "motohodyny-terms")}</div>
 </div></section>
 """
     return page(lang, "apps", url(lang, "motohodyny"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "motohodyny"))
@@ -1294,6 +1380,64 @@ APP_LEGAL["motohodyny-privacy"] = {
 }
 
 
+APP_LEGAL["motohodyny-terms"] = {
+    "en": ("Engine Hours terms of use", "Terms of use for the Engine Hours (Мотогодини) app.", [
+        ("About these terms", [
+            f"Engine Hours (“Мотогодини”) is an Android app made by blumixy. By using the app you agree to these terms. Questions: {APP_EMAIL}.",
+        ]),
+        ("What the app is for", [
+            "The app helps you track how long your generators have run and reminds you about service. It works only with what you enter: it is not connected to the generator and does not check its condition.",
+        ]),
+        ("Reminders are a helper, not a manual", [
+            "Take service intervals, oil grades and safety rules from your generator’s manual. If the app and the manual differ, follow the manual.",
+            "A reminder can be late or not appear at all, for example if notifications are turned off, the phone is off or the system limits the app to save battery. Don’t rely on the app alone for service that matters.",
+        ]),
+        ("Your data and backups", [
+            "Your data is stored on your phone. We have no copy of it and can’t restore it, so save a backup file from time to time.",
+            "How data is handled is described in the privacy policy, linked below.",
+        ]),
+        ("Using the app", [
+            "You may use the app for your own needs and at work, for any number of generators.",
+            "Please don’t resell the app, pass it off as your own or publish modified copies of it.",
+        ]),
+        ("Responsibility", [
+            "We try to keep the app accurate and reliable, but we provide it as is and can’t promise it will work without errors.",
+            "As far as the law allows, we are not responsible for generator breakdowns, lost data or other losses connected with using the app. This does not limit the rights the law gives you as a consumer.",
+        ]),
+        ("Changes", [
+            "We may update the app and these terms. When the terms change, we’ll update this page and the date above.",
+        ]),
+    ]),
+    "uk": ("Умови користування «Мотогодинами»", "Умови користування застосунком «Мотогодини».", [
+        ("Про ці умови", [
+            f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy. Користуючись ним, ви погоджуєтеся з цими умовами. Питання: {APP_EMAIL}.",
+        ]),
+        ("Для чого застосунок", [
+            "Застосунок допомагає рахувати, скільки відпрацювали ваші генератори, і нагадує про обслуговування. Він працює лише з тим, що ви вводите: до генератора не підключається і його стан не перевіряє.",
+        ]),
+        ("Нагадування не замінюють інструкцію", [
+            "Інтервали обслуговування, марку мастила й правила безпеки беріть з інструкції до вашого генератора. Якщо застосунок та інструкція розходяться, дотримуйтеся інструкції.",
+            "Нагадування може запізнитися або не прийти зовсім: наприклад, якщо сповіщення вимкнені, телефон вимкнений або система обмежує застосунок, щоб заощадити заряд. Не покладайтеся лише на застосунок, коли обслуговування важливе.",
+        ]),
+        ("Ваші дані й резервні копії", [
+            "Дані зберігаються на вашому телефоні. У нас немає їхньої копії, і відновити їх ми не зможемо, тому час від часу зберігайте резервну копію у файл.",
+            "Як обробляються дані, описано в політиці конфіденційності, посилання на неї нижче.",
+        ]),
+        ("Користування застосунком", [
+            "Застосунком можна користуватися для власних потреб і на роботі, з будь-якою кількістю генераторів.",
+            "Просимо не перепродавати застосунок, не видавати його за свій і не поширювати змінені копії.",
+        ]),
+        ("Відповідальність", [
+            "Ми намагаємося, щоб застосунок працював точно й надійно, але надаємо його «як є» і не можемо обіцяти роботу без помилок.",
+            "Наскільки це дозволяє закон, ми не відповідаємо за поломки генератора, втрату даних чи інші збитки, пов’язані з користуванням застосунком. Це не обмежує прав, які закон дає вам як споживачу.",
+        ]),
+        ("Зміни", [
+            "Ми можемо оновлювати застосунок і ці умови. Якщо умови зміняться, ми оновимо цю сторінку і дату вгорі.",
+        ]),
+    ]),
+}
+
+
 def app_legal(lang: str, key: str) -> str:
     title, desc, sections = APP_LEGAL[key][lang]
     upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATES.get(key, APP_LEGAL_DATE))
@@ -1306,8 +1450,10 @@ def app_legal(lang: str, key: str) -> str:
         crumb_key, crumb = "retsepty", RETSEPTY[lang]["name"]
         foot = f'<p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>'
     else:
+        other = "motohodyny-terms" if key == "motohodyny-privacy" else "motohodyny-privacy"
+        link_text = APP_LEGAL[other][lang][0] + " →"
         crumb_key, crumb = "motohodyny", MOTOHODYNY[lang]["name"]
-        foot = ""
+        foot = f'<p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>'
     secs = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>" for h, items in sections)
     body = f"""
 <section class="page-head"><div class="wrap prose">
