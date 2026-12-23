@@ -124,6 +124,16 @@ PIECES = {
 </div>"""),
 }
 
+# same layout as the Retsepty image, different app
+moto = PIECES["news/retsepty-og.png"][2]
+for a, b in [("retsepty-icon-512", "motohodyny-icon-512"), ("--fs:96px;margin-top:22px", "--fs:64px;margin-top:30px"),
+             ("Retsepty", "Engine Hours"), ("Your recipe book that fills itself", "Run hours and service reminders for your generator"),
+             ("Creamy mushroom pasta", "My<br>generator"), ("400 g pasta", "Today: 4 h 30 min"), ("300 g mushrooms", "Oil: 12 h left"),
+             ("200 ml cream", "Air filter: 38 h left"), ("4 servings, 610 kcal each", "186 engine hours in total")]:
+    assert a in moto, a
+    moto = moto.replace(a, b)
+PIECES["news/motohodyny-og.png"] = (1200, 630, moto)
+
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     for rel, (w, h, body) in PIECES.items():
