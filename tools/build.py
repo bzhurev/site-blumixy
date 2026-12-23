@@ -1050,7 +1050,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
-APP_LEGAL_DATES = {"motohodyny-privacy": date(2026, 12, 23), "motohodyny-terms": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
+APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 23), "motohodyny-terms": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1067,7 +1067,8 @@ APP_LEGAL = {
             ("Who processes it", [
                 "Our server stores your recipes, photos and lists. Traffic goes over an encrypted connection through Cloudflare.",
                 "Anthropic (Claude API) turns posts, pages and photos into recipes. To do this we send Anthropic the text of the post or page, a transcript of the video’s audio, recipe photos you add, your shopping list items (to merge duplicates) and the products you list in “What can I cook”. Under Anthropic’s commercial terms this data is not used to train models and is deleted within 30 days, unless it must be kept longer to enforce Anthropic’s usage policy or by law. Please don’t photograph documents or other personal information.",
-                "Video audio is transcribed on our own server, without third-party services. Videos are downloaded from social networks only to read the recipe and are not kept.",
+                "YouTube links: Google (Gemini API) watches the public video and returns a text description of the recipe. We send Google only the link to the video, without your name or any account details.",
+                "Audio from other videos is transcribed on our own server, without third-party services. It is downloaded only to read the recipe and is not kept.",
                 "To find a cover photo, the dish name is sent to the open image catalogues Openverse and Wikimedia Commons.",
                 "Voice commands in cooking mode (“next”, “back”) are recognised by your phone’s speech service (for example, Google). The app only receives the text and listens only after you tap the microphone.",
                 "Daily backups of the server are kept for up to 30 days in Google Drive storage that only the developer can access.",
@@ -1105,7 +1106,8 @@ APP_LEGAL = {
             ("Хто обробляє дані", [
                 "Наш сервер зберігає рецепти, фото і списки. Дані передаються зашифрованим з’єднанням через Cloudflare.",
                 "Anthropic (Claude API) перетворює дописи, сторінки і фото на рецепти. Для цього ми передаємо Anthropic текст допису чи сторінки, розшифровку звуку з відео, фото рецептів, які ви додаєте, продукти зі списку покупок (щоб об’єднати однакові) і продукти, які ви вписуєте в «Що приготувати». За комерційними умовами Anthropic ці дані не використовуються для навчання моделей і видаляються протягом 30 днів, крім випадків, коли їх треба зберегти довше через порушення правил використання або вимоги закону. Будь ласка, не фотографуйте документи чи іншу особисту інформацію.",
-                "Звук із відео розпізнається на нашому сервері, без сторонніх сервісів. Відео завантажуються із соцмереж лише щоб прочитати рецепт і не зберігаються.",
+                "Посилання на YouTube: публічне відео переглядає Google (Gemini API) і повертає текстовий опис рецепта. Ми передаємо Google лише посилання на відео, без вашого імені та даних акаунта.",
+                "Звук з інших відео розпізнається на нашому сервері, без сторонніх сервісів. Він завантажується лише щоб прочитати рецепт і не зберігається.",
                 "Щоб знайти фото для обкладинки, назва страви надсилається у відкриті каталоги зображень Openverse і Wikimedia Commons.",
                 "Голосові команди в режимі готування («далі», «назад») розпізнає служба мовлення вашого телефона (наприклад, Google). Застосунок отримує лише текст і слухає тільки після натискання на мікрофон.",
                 "Щоденні резервні копії сервера зберігаються до 30 днів у сховищі Google Drive, доступ до якого має лише розробник.",
