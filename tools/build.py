@@ -20,7 +20,7 @@ EMAIL = "contact@blumixy.store"          # forwarded to Gmail via Cloudflare Ema
 WEB3FORMS_KEY = "c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"                     # Web3Forms access key; submissions go to the email it was created for. Empty = forms fall back to email links
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
-BUILD_DATE = date(2026, 12, 23)     # last site update: sitemap and footer year
+BUILD_DATE = date(2026, 12, 27)     # last site update: sitemap and footer year
 LEGAL_DATES = {"privacy": date(2026, 11, 30), "terms": date(2026, 12, 23)}  # change when the text changes
 
 # ---- Shop settings. Fill in the links after each listing is published; empty ones are hidden.
@@ -43,6 +43,8 @@ SOCIAL = [
 ]
 
 import hashlib
+
+import khvosty_legal
 # changes whenever site.css changes, so browsers fetch the new styles right after a deploy
 CSS_VERSION = hashlib.sha1((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 
@@ -325,6 +327,11 @@ def url(lang: str, key: str) -> str:
         "retsepty": f"{p}/retsepty/",
         "retsepty-privacy": f"{p}/retsepty/privacy.html",
         "retsepty-delete": f"{p}/retsepty/delete-account.html",
+        "khvosty": f"{p}/khvosty/",
+        "khvosty-privacy": f"{p}/khvosty/privacy.html",
+        "khvosty-terms": f"{p}/khvosty/terms.html",
+        "khvosty-safety": f"{p}/khvosty/child-safety.html",
+        "khvosty-delete": f"{p}/khvosty/delete-account.html",
         "motohodyny": f"{p}/motohodyny/",
         "motohodyny-privacy": f"{p}/motohodyny/privacy.html",
         "motohodyny-terms": f"{p}/motohodyny/terms.html",
@@ -1227,7 +1234,7 @@ APPS_T = {
 
 
 def apps(lang: str) -> str:
-    c, r, m = APPS_T[lang], RETSEPTY[lang], MOTOHODYNY[lang]
+    c, r, m, k = APPS_T[lang], RETSEPTY[lang], MOTOHODYNY[lang], KHVOSTY[lang]
     body = f"""
 <section class="page-head"><div class="wrap">
   <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
@@ -1237,6 +1244,8 @@ def apps(lang: str) -> str:
   <div><h2>{e(r["name"])}</h2><p>{e(r["lead"])}</p></div><span class="when">{e(r["status"])}</span></a></li>
   <li><a href="{url(lang, 'motohodyny')}"><img src="/assets/apps/motohodyny-icon-192.png" alt="" width="88" height="88">
   <div><h2>{e(m["name"])}</h2><p>{e(m["lead"])}</p></div><span class="when">{e(m["status"])}</span></a></li>
+  <li><a href="{url(lang, 'khvosty')}"><img src="/assets/apps/khvosty-icon-192.png" alt="" width="88" height="88">
+  <div><h2>{e(k["name"])}</h2><p>{e(k["lead"])}</p></div><span class="when">{e(k["status"])}</span></a></li>
 </ul></div></section>
 """
     return page(lang, "apps", url(lang, "apps"), c["title"], c["desc"], body, url("uk" if lang == "en" else "en", "apps"))
@@ -1452,6 +1461,58 @@ APP_LEGAL["motohodyny-terms"] = {
 }
 
 
+# ---------- «Хвости»: тексти документів спільні із застосунком (репозиторій khvosty, tools/khvosty_legal.py).
+# Адреси документів вказуються в Google Play — не змінювати.
+APP_LEGAL.update(khvosty_legal.LEGAL)
+APP_LEGAL_DATES.update({k: khvosty_legal.DATE for k in khvosty_legal.LEGAL})
+
+KHVOSTY = {
+    "en": dict(
+        name="Khvosty", status="Coming soon to Android",
+        desc="Khvosty is an Android app where pet owners meet through their pets: nearby friends, walks, dog walking and lost-pet alerts.",
+        lead="An app where pet owners meet through their pets. Find friends nearby, go for a walk together and help each other.",
+        feats_h="What it does",
+        feats=[
+            ("ux", "Meet through pets", ["See owners nearby on the map, at an approximate distance", "Say “Hi”: a chat opens only when both people do", "Share photos and 24-hour stories"]),
+            ("software", "Walks and dog walking", ["Group walks and your own walk tracker", "Find a dog walker by reviews and watch the walk live on the map"]),
+            ("kitchen", "Care", ["Lost-pet alerts for people nearby", "Pet-friendly places added by owners", "Medical card and health reminders that only you can see"]),
+        ],
+        docs_h="Safety, privacy and your data", docs_p="The full documents are one tap away."),
+    "uk": dict(
+        name="Хвости", status="Незабаром на Android",
+        desc="«Хвости» — застосунок для Android, у якому власники тварин знайомляться через улюбленців: друзі поруч, прогулянки, вигул і тривоги про загублених тварин.",
+        lead="Застосунок, у якому власники тварин знайомляться через своїх улюбленців. Знаходьте друзів поруч, гуляйте разом і допомагайте одне одному.",
+        feats_h="Що вміє",
+        feats=[
+            ("ux", "Знайомства через тварин", ["Власники поруч на мапі, з приблизною відстанню", "«Привіт»: чат відкривається, лише коли привіталися обоє", "Фото й історії на 24 години"]),
+            ("software", "Прогулянки й вигул", ["Спільні прогулянки і власний трекер", "Вигульник за відгуками і прогулянка наживо на мапі"]),
+            ("kitchen", "Турбота", ["Тривога про загублену тварину для людей поруч", "Місця, куди можна з тваринами, які додають самі власники", "Медична картка й нагадування про здоров’я, які бачите лише ви"]),
+        ],
+        docs_h="Безпека, конфіденційність і ваші дані", docs_p="Повні документи відкриваються одним натиском."),
+}
+
+
+def khvosty(lang: str) -> str:
+    c = KHVOSTY[lang]
+    docs = "".join(f'<article><h3>{e(t)}</h3><ul><li>{e(d)}</li></ul><a class="btn" href="{url(lang, k)}">{e("Read" if lang == "en" else "Читати")}</a></article>'
+                   for k in khvosty_legal.LEGAL for t, d, _ in [APP_LEGAL[k][lang]])
+    body = f"""
+<section class="page-head"><div class="wrap"><div>
+  <a class="crumb" href="{url(lang, 'apps')}">← {e(APPS_T[lang]["title"])}</a>
+  <div class="app-id app-top"><img src="/assets/apps/khvosty-icon-192.png" alt="" width="64" height="64"><div><span class="when">{e(c["status"])}</span></div></div>
+  <h1>{e(c["name"])}</h1><p class="lead">{e(c["lead"])}</p>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="prose">
+  <h2 style="margin-top:0">{e(c["feats_h"])}</h2>{render_blocks([("featurelist", c["feats"])])}
+</div></div></section>
+<section class="section" id="privacy"><div class="wrap">
+  <div class="section-head"><h2>{e(c["docs_h"])}</h2><p>{e(c["docs_p"])}</p></div>
+  <div class="docs">{docs}</div>
+</div></section>
+"""
+    return page(lang, "apps", url(lang, "khvosty"), c["name"], c["desc"], body, url("uk" if lang == "en" else "en", "khvosty"))
+
+
 def app_legal(lang: str, key: str) -> str:
     title, desc, sections = APP_LEGAL[key][lang]
     upd = ("Last updated: " if lang == "en" else "Оновлено: ") + fmt_date(lang, APP_LEGAL_DATES.get(key, APP_LEGAL_DATE))
@@ -1463,6 +1524,10 @@ def app_legal(lang: str, key: str) -> str:
                      ("uk", "retsepty-privacy"): "Політика конфіденційності «Рецептів» →"}[(lang, other)]
         crumb_key, crumb = "retsepty", RETSEPTY[lang]["name"]
         foot = f'<p style="margin-top:28px"><a href="{url(lang, other)}">{e(link_text)}</a></p>'
+    elif key.startswith("khvosty-"):
+        crumb_key, crumb = "khvosty", KHVOSTY[lang]["name"]
+        links = "".join(f'<li><a href="{url(lang, k)}">{e(APP_LEGAL[k][lang][0])} →</a></li>' for k in khvosty_legal.LEGAL if k != key)
+        foot = f'<ul style="margin-top:28px">{links}</ul>'
     else:
         other = "motohodyny-terms" if key == "motohodyny-privacy" else "motohodyny-privacy"
         link_text = APP_LEGAL[other][lang][0] + " →"
@@ -1558,7 +1623,7 @@ def feeds() -> dict[str, str]:
 
 
 def sitemap() -> str:
-    keys = (["home", "about", "services", "apps", "retsepty", "motohodyny", "shop", "news", "press", "subscribe", "privacy", "terms"]
+    keys = (["home", "about", "services", "apps", "retsepty", "motohodyny", "khvosty", "shop", "news", "press", "subscribe", "privacy", "terms"]
             + list(APP_LEGAL) + [p["slug"] for p in POSTS])
     out = []
     for k in keys:
@@ -1578,7 +1643,7 @@ def path_to_file(p: str) -> str:
 def main() -> None:
     files: dict[str, str] = {}
     for lg in LANGS:
-        for fn in (home, about, services, apps, retsepty, motohodyny, shop, news_index, press, subscribe):
+        for fn in (home, about, services, apps, retsepty, motohodyny, khvosty, shop, news_index, press, subscribe):
             key = fn.__name__.replace("news_index", "news")
             files[path_to_file(url(lg, key))] = fn(lg)
         for k in ("privacy", "terms"):
