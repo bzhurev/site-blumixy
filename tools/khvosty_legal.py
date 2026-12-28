@@ -4,7 +4,7 @@ If you change a text, change DATE, run tools/gen_legal.py here and copy this fil
 """
 from datetime import date
 
-DATE = date(2026, 12, 27)
+DATE = date(2026, 12, 28)
 EMAIL = "support@blumixy.store"
 SITE = "https://blumixy.store"
 
@@ -18,7 +18,7 @@ LEGAL = {
                 "Account: your email address and sign-in ID (email or Google).",
                 "Owner profile: your name and, if you choose, a photo, a description and dog-walker details (bio, price).",
                 "Pets: name, species, breed, size, age, personality, description, photo.",
-                "What you publish or send: posts, stories, likes, follows, chat messages and photos, group walks, dog-walking bookings, reports and reviews, lost-pet alerts, places on the map.",
+                "What you publish or send: posts, stories, forum topics, replies and ads, likes, follows, chat messages and photos, group walks, dog-walking bookings, reports and reviews, lost-pet alerts, places on the map.",
                 "Private notes only you can see: health reminders, the pet’s medical card and walks recorded with your tracker.",
                 "Approximate location: to show people and events nearby we store your position rounded to a few hundred metres.",
                 "Exact location: a lost-pet alert, a group walk and a place you add are saved where you put them. During a booked walk, see below.",
@@ -37,6 +37,7 @@ LEGAL = {
             ]),
             ("Who can see it", [
                 "Other signed-in users see your profile, pets, posts, stories, walks, alerts and an approximate distance to you. You can hide from Nearby in Settings → “Show me on the map”.",
+                "Forum topics, replies and ads are visible to all signed-in users. If you post anonymously, other users don’t see your name or profile, but we store who wrote it, and moderators can see it. Which topics you follow or save is visible only to you.",
                 "Messages are visible only to the people in the chat. If someone reports a message, its text is sent to our moderator.",
                 "Bookings are visible only to the owner and the walker. Reviews of walkers are visible to everyone.",
                 "Reports are visible only to moderators. The reported person isn’t told who sent the report.",
@@ -49,11 +50,12 @@ LEGAL = {
             ("How long we keep it", [
                 "Your data is kept while your account exists.",
                 "Stories disappear after 24 hours, then the record and the photo are deleted from the server. A reported story is kept until the report is reviewed.",
+                "Flea market ads leave the list after 30 days unless you extend them, and are deleted 60 days after that.",
                 "Reviewed reports are deleted after 90 days. Crash reports are kept for up to 90 days.",
                 "Deleted data disappears from server backups within 30 days.",
             ]),
             ("Deleting your account", [
-                "In the app: Profile → Settings → Delete account. Your profile, pets, posts, stories, photos, alerts, walks, reminders, medical cards and sign-in are deleted.",
+                "In the app: Profile → Settings → Delete account. Your profile, pets, posts, forum topics (with the replies in them), your replies, stories, photos, alerts, walks, reminders, medical cards and sign-in are deleted.",
                 "Messages you sent stay in the other person’s chat, and reviews and walk reports stay in the other person’s booking, without your profile. Email us if you want them deleted too.",
                 f"Without the app: see “Delete your Khvosty account” on {SITE}/khvosty/delete-account.html or write to {EMAIL}.",
             ]),
@@ -75,7 +77,7 @@ LEGAL = {
                 "Акаунт: адреса пошти та ідентифікатор входу (пошта або Google).",
                 "Профіль власника: ім’я, а за бажанням фото, опис і дані вигульника (опис, ціна).",
                 "Улюбленці: ім’я, вид, порода, розмір, вік, характер, опис, фото.",
-                "Те, що ви публікуєте чи надсилаєте: пости, історії, лайки, підписки, повідомлення й фото в чатах, спільні прогулянки, заявки на вигул, звіти й відгуки, тривоги про загублених тварин, місця на мапі.",
+                "Те, що ви публікуєте чи надсилаєте: пости, історії, теми, відповіді й оголошення на форумі, лайки, підписки, повідомлення й фото в чатах, спільні прогулянки, заявки на вигул, звіти й відгуки, тривоги про загублених тварин, місця на мапі.",
                 "Особисті записи, які бачите лише ви: нагадування про здоров’я, медична картка улюбленця і прогулянки, записані вашим трекером.",
                 "Приблизне місцезнаходження: щоб показати людей і події поруч, ми зберігаємо вашу позицію, округлену до кількох сотень метрів.",
                 "Точне місцезнаходження: тривога про загублену тварину, спільна прогулянка і додане місце зберігаються там, де ви їх поставили. Про замовлений вигул — нижче.",
@@ -94,6 +96,7 @@ LEGAL = {
             ]),
             ("Хто бачить дані", [
                 "Інші користувачі бачать ваш профіль, улюбленців, пости, історії, прогулянки, тривоги й приблизну відстань до вас. Сховатися з «Поруч» можна в налаштуваннях: «Показувати мене на мапі».",
+                "Теми, відповіді й оголошення на форумі бачать усі користувачі. Якщо ви пишете анонімно, інші не бачать вашого імені й профілю, але ми зберігаємо, хто автор, і його бачать модератори. За якими темами ви стежите і що зберегли, бачите лише ви.",
                 "Повідомлення бачать лише учасники чату. Якщо хтось поскаржиться на повідомлення, його текст отримає наш модератор.",
                 "Заявки на вигул бачать лише власник і вигульник. Відгуки про вигульників бачать усі.",
                 "Скарги бачать лише модератори. Людина, на яку поскаржилися, не дізнається, хто це зробив.",
@@ -106,11 +109,12 @@ LEGAL = {
             ("Скільки зберігаємо", [
                 "Дані зберігаються, поки існує ваш акаунт.",
                 "Історії зникають через 24 години, після чого запис і фото видаляються із сервера. Історія, на яку поскаржилися, зберігається до розгляду скарги.",
+                "Оголошення барахолки зникають зі списку через 30 днів, якщо їх не продовжити, а ще через 60 днів видаляються.",
                 "Розглянуті скарги видаляються через 90 днів. Звіти про збої зберігаються до 90 днів.",
                 "Із резервних копій сервера видалені дані зникають протягом 30 днів.",
             ]),
             ("Видалення акаунта", [
-                "У застосунку: Профіль → Налаштування → Видалити акаунт. Видаляються профіль, улюбленці, пости, історії, фото, тривоги, прогулянки, нагадування, медичні картки і вхід.",
+                "У застосунку: Профіль → Налаштування → Видалити акаунт. Видаляються профіль, улюбленці, пости, теми форуму (разом із відповідями в них), ваші відповіді, історії, фото, тривоги, прогулянки, нагадування, медичні картки і вхід.",
                 "Надіслані вами повідомлення лишаються в чаті співрозмовника, а відгуки й звіти про вигул — у заявці іншої сторони, без вашого профілю. Напишіть нам, якщо хочете видалити й їх.",
                 f"Без застосунку: сторінка «Видалення акаунта „Хвостів“» {SITE}/uk/khvosty/delete-account.html або лист на {EMAIL}.",
             ]),
@@ -136,16 +140,27 @@ LEGAL = {
                 "Insults, threats, bullying, hate or discrimination, and sharing other people’s personal data.",
                 "Sexual content, violence, and anything illegal. Any sexual content involving minors or exploitation of children is strictly forbidden: we delete it, block the account and report it to the authorities.",
                 "Spam, scams, fake profiles, false lost-pet alerts, invented places or paid reviews.",
-                "Selling animals, medicines or prohibited goods.",
+                "Selling animals, or offering medicines or prohibited goods in any way.",
                 "Trying to break the app, collecting other users’ data or following people.",
             ]),
             ("Reports and moderation", [
                 "Tap ⋮ (or hold a message) to report content or a person, or to block someone. We review every report.",
-                "We may hide or delete content and limit or block accounts that break these rules. Places reported by several people are hidden until checked.",
+                "We may hide or delete content and limit or block accounts that break these rules. Places, forum topics and replies reported by several people are hidden until checked.",
                 f"If you think a decision was wrong, write to {EMAIL} and we’ll look at it again.",
             ]),
             ("Your content", [
                 "Your photos and texts stay yours. You allow us to store and show them in the app so that it works. Publish only what you have the right to publish.",
+            ]),
+            ("Forum", [
+                "Write in the section that fits and respect other people. You can post anonymously, except in “Lost and found” and “Flea market”. These terms apply to anonymous posts too, and moderators can see the author.",
+                "Advice on the forum comes from other users, not from vets, and doesn’t replace a vet.",
+                "During the first 3 days a new account can create up to 3 topics a day and can’t add links.",
+            ]),
+            ("Flea market", [
+                "Private ads for pet goods only: food, collars, toys, beds, carriers, clothes, bowls, cages and similar things. Food must be unopened and within its best-before date.",
+                "Not allowed: medicines, including those for fleas and worms; selling animals; products from rare or protected animals; counterfeits and dangerous goods. An animal can only be given away for free or looked for.",
+                "Khvosty doesn’t sell these goods, doesn’t take payments and doesn’t deliver. We are not a party to the deal and don’t check the goods or the people. Agree directly, look at the item before paying and don’t pay strangers in advance.",
+                "The author is responsible for the ad being truthful and for following the law, including tax rules.",
             ]),
             ("Meetings and dog walking", [
                 "We don’t check people’s identity or documents. “Trusted by reviews” only means good reviews from other users. Meet in public places and decide for yourself whom to trust with your pet.",
@@ -176,16 +191,27 @@ LEGAL = {
                 "Образи, погрози, цькування, ненависть чи дискримінація, поширення чужих особистих даних.",
                 "Сексуальний вміст, насильство і все, що порушує закон. Будь-який сексуальний вміст за участю неповнолітніх або експлуатація дітей суворо заборонені: ми видаляємо такий вміст, блокуємо акаунт і повідомляємо органи влади.",
                 "Спам, шахрайство, фейкові профілі, неправдиві тривоги про загублених тварин, вигадані місця й оплачені відгуки.",
-                "Продаж тварин, ліків і заборонених товарів.",
+                "Продаж тварин, а також пропонування ліків і заборонених товарів у будь-який спосіб.",
                 "Спроби зламати застосунок, збирання даних інших користувачів і стеження за людьми.",
             ]),
             ("Скарги й модерація", [
                 "Натисніть ⋮ (або утримуйте повідомлення), щоб поскаржитися на вміст чи людину або заблокувати когось. Ми розглядаємо кожну скаргу.",
-                "Ми можемо приховати чи видалити вміст і обмежити або заблокувати акаунт, який порушує правила. Місця, на які поскаржилися кілька людей, приховуються до перевірки.",
+                "Ми можемо приховати чи видалити вміст і обмежити або заблокувати акаунт, який порушує правила. Місця, теми й відповіді форуму, на які поскаржилися кілька людей, приховуються до перевірки.",
                 f"Якщо вважаєте рішення помилковим, напишіть на {EMAIL}, і ми розглянемо його ще раз.",
             ]),
             ("Ваш вміст", [
                 "Ваші фото й тексти лишаються вашими. Ви дозволяєте нам зберігати й показувати їх у застосунку, щоб він працював. Публікуйте лише те, на що маєте право.",
+            ]),
+            ("Форум", [
+                "Пишіть у відповідному розділі й поважайте інших. Писати можна анонімно, крім розділів «Загубився / знайшовся» і «Барахолка». Ці умови діють і для анонімних дописів, а модератор бачить автора.",
+                "Поради на форумі дають інші користувачі, а не ветеринари. Вони не замінюють ветеринара.",
+                "Перші 3 дні новий акаунт може створювати до 3 тем на день і не може додавати посилання.",
+            ]),
+            ("Барахолка", [
+                "Лише приватні оголошення про речі для тварин: корм, нашийники, іграшки, лежаки, переноски, одяг, миски, клітки тощо. Корм має бути в закритій упаковці й з чинним терміном придатності.",
+                "Не можна: ліки, зокрема від бліх і глистів; продаж тварин; вироби з рідкісних чи охоронюваних тварин; підробки й небезпечні товари. Тварину можна лише віддати безкоштовно або шукати.",
+                "«Хвости» не продають ці товари, не беруть оплату й не доставляють. Ми не є стороною угоди й не перевіряємо товари та людей. Домовляйтеся напряму, оглядайте річ перед оплатою й не платіть наперед незнайомцям.",
+                "За правдивість оголошення і дотримання закону, зокрема податкових правил, відповідає його автор.",
             ]),
             ("Зустрічі й вигул", [
                 "Ми не перевіряємо особу й документи людей. «Перевірений відгуками» означає лише хороші відгуки інших користувачів. Зустрічайтеся в людних місцях і самі вирішуйте, кому довірити тварину.",
@@ -248,7 +274,7 @@ LEGAL = {
                 f"Email {EMAIL} from the address you use to sign in, with the subject “Delete Khvosty account”. We delete the account within 7 days and confirm by email.",
             ]),
             ("What is deleted", [
-                "Your sign-in, owner profile, pets, posts, stories, photos, lost-pet alerts, walks you organised, greetings, blocks, reminders, medical cards, recorded walks, likes and saved places.",
+                "Your sign-in, owner profile, pets, posts, forum topics (with the replies in them), your replies, stories, photos, lost-pet alerts, walks you organised, greetings, blocks, reminders, medical cards, recorded walks, likes and saved places.",
             ]),
             ("What may remain", [
                 "Messages in the other person’s chat, and reviews and walk reports in the other person’s booking, without your profile. Ask in the email if you want them deleted too.",
@@ -264,7 +290,7 @@ LEGAL = {
                 f"Напишіть на {EMAIL} з адреси, якою входите в застосунок, з темою «Видалити акаунт Хвостів». Ми видалимо акаунт протягом 7 днів і підтвердимо листом.",
             ]),
             ("Що видаляється", [
-                "Вхід, профіль власника, улюбленці, пости, історії, фото, тривоги про загублених тварин, організовані вами прогулянки, «Привіт», блокування, нагадування, медичні картки, записані прогулянки, лайки і збережені місця.",
+                "Вхід, профіль власника, улюбленці, пости, теми форуму (разом із відповідями в них), ваші відповіді, історії, фото, тривоги про загублених тварин, організовані вами прогулянки, «Привіт», блокування, нагадування, медичні картки, записані прогулянки, лайки і збережені місця.",
             ]),
             ("Що може залишитися", [
                 "Повідомлення в чаті співрозмовника, а також відгуки й звіти про вигул у заявці іншої сторони, без вашого профілю. Попросіть у листі, якщо хочете видалити й їх.",
