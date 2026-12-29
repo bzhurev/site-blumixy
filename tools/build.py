@@ -268,7 +268,7 @@ POSTS = [
                         "Each one has its own schedule and service history",
                         "Statistics for the week, month, year and all time"]),
                     ("kitchen", "Your data stays with you", [
-                        "No sign-up, no ads, no server of ours",
+                        "No sign-up and no server of ours",
                         "Save a backup file to Google Drive, Telegram or email"]),
                 ]),
                 ("cta", ("Be the first to try it", "Engine Hours is coming soon to Android, in English and Ukrainian. Follow us to hear about the launch.")),
@@ -300,7 +300,7 @@ POSTS = [
                         "У кожної одиниці свій регламент та історія робіт",
                         "Статистика за тиждень, місяць, рік і весь час"]),
                     ("kitchen", "Дані лишаються у вас", [
-                        "Без реєстрації, реклами й нашого сервера",
+                        "Без реєстрації й нашого сервера",
                         "Резервну копію можна зберегти файлом на Google Диск, у Telegram чи на пошту"]),
                 ]),
                 ("cta", ("Спробуйте першими", "«Мотогодини» незабаром вийдуть на Android українською та англійською. Стежте за нами, щоб дізнатися про запуск.")),
@@ -1057,7 +1057,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
-APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 23), "motohodyny-terms": date(2026, 12, 23)}  # per-page dates; others use APP_LEGAL_DATE
+APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 29), "motohodyny-terms": date(2026, 12, 29)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1290,7 +1290,7 @@ MOTOHODYNY = {
         ],
         docs_h="Privacy and terms", docs_p="Short version here, full documents one tap away.",
         priv_h="Privacy policy",
-        priv=["The app stores only what you enter, on your phone. If Google Backup is on, there is also a copy in your Google account.", "No name, email, phone number or location.", "No ads, no trackers, no selling your data."],
+        priv=["The app stores only what you enter, on your phone. If Google Backup is on, there is also a copy in your Google account.", "No name, email, phone number or location.", "The free version has Google AdMob ads. Pro has no ads. We don’t sell your data."],
         priv_b="Read the privacy policy",
         terms_h="Terms of use",
         terms=["Reminders are a helper: take service intervals from your machine’s manual.", "We have no copy of your data, so save a backup from time to time."],
@@ -1308,7 +1308,7 @@ MOTOHODYNY = {
         ],
         docs_h="Конфіденційність та умови", docs_p="Тут коротко, а повні документи відкриваються одним натиском.",
         priv_h="Політика конфіденційності",
-        priv=["Застосунок зберігає на телефоні лише те, що ви вводите самі. Якщо увімкнено «Резервне копіювання Google», копія є і у вашому Google-акаунті.", "Без імені, email, номера телефону й геолокації.", "Без реклами, трекерів і продажу даних."],
+        priv=["Застосунок зберігає на телефоні лише те, що ви вводите самі. Якщо увімкнено «Резервне копіювання Google», копія є і у вашому Google-акаунті.", "Без імені, email, номера телефону й геолокації.", "У безкоштовній версії є реклама Google AdMob, у Pro її немає. Ми не продаємо ваші дані."],
         priv_b="Читати політику",
         terms_h="Умови користування",
         terms=["Нагадування — це підказка: інтервали беріть з інструкції до вашої техніки.", "Копії ваших даних у нас немає, тож час від часу зберігайте резервну копію."],
@@ -1348,18 +1348,23 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("What the app stores", [
             "Only what you enter: your machines (name, icon, colour), run times, service schedules and service history, and your settings.",
-            "This data is stored on your phone only. We have no server for this app and don’t receive your data.",
+            "This data is stored on your phone. We have no server for this app and don’t receive your data.",
             "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
         ]),
         ("Backups", [
             "If Google Backup is turned on in your phone’s settings, Android saves a copy of the app’s data to your Google account and can move it to a new phone. This is managed by Android and Google, not by us, and you can turn it off in the phone’s settings.",
             "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file goes only where you send it.",
         ]),
+        ("Ads", [
+            "The free version shows ads from Google AdMob in the machine list and below the run history. Pro has no ads.",
+            "To show ads, limit repeats and prevent fraud, Google may process your device’s advertising ID, network address, approximate location based on it, device data and how you interact with ads. We don’t send Google your machines, run times or service history for advertising. More: https://policies.google.com/technologies/partner-sites",
+            "Where the law requires it, the app asks for your choice before loading ads, and you can change it in Settings → Ad settings. You can reset or delete the advertising ID in your phone’s settings.",
+        ]),
         ("What we don’t do", [
-            "No ads, no analytics or tracking SDKs, no selling or sharing your data.",
+            "We don’t sell your data and don’t use separate analytics services.",
         ]),
         ("Permissions", [
-            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders.",
+            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders. Internet and advertising ID: only for ads.",
         ]),
         ("Deleting your data", [
             "Delete a machine in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. Copies in your Google backup or in files you saved are deleted from there by you.",
@@ -1377,18 +1382,23 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("Що зберігає застосунок", [
             "Лише те, що ви вводите самі: ваша техніка (назва, іконка, колір), час роботи, регламенти й історію обслуговування, а також налаштування.",
-            "Ці дані зберігаються лише на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
+            "Ці дані зберігаються на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
             "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
         ]),
         ("Резервні копії", [
             "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
             "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. Файл потрапляє лише туди, куди ви його надішлете.",
         ]),
+        ("Реклама", [
+            "У безкоштовній версії є реклама Google AdMob: у списку техніки та під історією запусків. У Pro реклами немає.",
+            "Щоб показувати рекламу, обмежувати повтори й запобігати шахрайству, Google може обробляти рекламний ідентифікатор телефона, мережеву адресу, приблизне місце за нею, дані про пристрій і вашу взаємодію з рекламою. Ми не передаємо Google для реклами вашу техніку, час роботи чи історію обслуговування. Докладніше: https://policies.google.com/technologies/partner-sites",
+            "Там, де цього вимагає закон, застосунок питає ваш вибір до завантаження реклами. Змінити його можна в «Налаштування» → «Налаштування реклами». Скинути або видалити рекламний ідентифікатор можна в налаштуваннях телефона.",
+        ]),
         ("Чого ми не робимо", [
-            "Жодної реклами, аналітики чи трекерів, жодного продажу або передачі ваших даних.",
+            "Ми не продаємо ваші дані й не використовуємо окремих сервісів аналітики.",
         ]),
         ("Дозволи", [
-            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань.",
+            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами.",
         ]),
         ("Як видалити дані", [
             "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
@@ -1421,6 +1431,7 @@ APP_LEGAL["motohodyny-terms"] = {
         ]),
         ("Using the app", [
             "You may use the app for your own needs and at work, and add any number of machines.",
+            "The free version is supported by ads. Pro is a one-time purchase through Google Play that removes them; the price is shown before you buy.",
             "Please don’t resell the app, pass it off as your own or publish modified copies of it.",
         ]),
         ("Responsibility", [
@@ -1448,6 +1459,7 @@ APP_LEGAL["motohodyny-terms"] = {
         ]),
         ("Користування застосунком", [
             "Застосунком можна користуватися для власних потреб і на роботі. Можна додати будь-яку кількість техніки.",
+            "Безкоштовна версія містить рекламу. Pro — разова покупка через Google Play, яка її прибирає; ціну видно до оплати.",
             "Просимо не перепродавати застосунок, не видавати його за свій і не поширювати змінені копії.",
         ]),
         ("Відповідальність", [
