@@ -4,7 +4,7 @@ If you change a text, change DATE, run tools/gen_legal.py here and copy this fil
 """
 from datetime import date
 
-DATE = date(2026, 12, 28)
+DATE = date(2026, 12, 29)
 EMAIL = "support@blumixy.store"
 SITE = "https://blumixy.store"
 
@@ -52,7 +52,7 @@ LEGAL = {
                 "Stories disappear after 24 hours, then the record and the photo are deleted from the server. A reported story is kept until the report is reviewed.",
                 "Flea market ads leave the list after 30 days unless you extend them, and are deleted 60 days after that.",
                 "Reviewed reports are deleted after 90 days. Crash reports are kept for up to 90 days.",
-                "Deleted data disappears from server backups within 30 days.",
+                "Every day we make a backup and keep it on our server and in our private Google Drive. Deleted data disappears from backups within 30 days.",
             ]),
             ("Deleting your account", [
                 "In the app: Profile → Settings → Delete account. Your profile, pets, posts, forum topics (with the replies in them), your replies, stories, photos, alerts, walks, reminders, medical cards and sign-in are deleted.",
@@ -111,7 +111,7 @@ LEGAL = {
                 "Історії зникають через 24 години, після чого запис і фото видаляються із сервера. Історія, на яку поскаржилися, зберігається до розгляду скарги.",
                 "Оголошення барахолки зникають зі списку через 30 днів, якщо їх не продовжити, а ще через 60 днів видаляються.",
                 "Розглянуті скарги видаляються через 90 днів. Звіти про збої зберігаються до 90 днів.",
-                "Із резервних копій сервера видалені дані зникають протягом 30 днів.",
+                "Щодня ми робимо резервну копію й зберігаємо її на нашому сервері та в нашому закритому Google Диску. Видалені дані зникають із копій протягом 30 днів.",
             ]),
             ("Видалення акаунта", [
                 "У застосунку: Профіль → Налаштування → Видалити акаунт. Видаляються профіль, улюбленці, пости, теми форуму (разом із відповідями в них), ваші відповіді, історії, фото, тривоги, прогулянки, нагадування, медичні картки і вхід.",
@@ -279,7 +279,7 @@ LEGAL = {
             ("What may remain", [
                 "Messages in the other person’s chat, and reviews and walk reports in the other person’s booking, without your profile. Ask in the email if you want them deleted too.",
                 "Places you added to the map stay without your name, because other people use them.",
-                "Reports about breaking the rules: up to 90 days after they are reviewed. Server backups: up to 30 days.",
+                "Reports about breaking the rules: up to 90 days after they are reviewed. Backups: up to 30 days.",
             ]),
         ]),
         "uk": ("Видалення акаунта «Хвостів»", "Як видалити акаунт і дані застосунку «Хвости» — у застосунку або листом.", [
@@ -295,7 +295,7 @@ LEGAL = {
             ("Що може залишитися", [
                 "Повідомлення в чаті співрозмовника, а також відгуки й звіти про вигул у заявці іншої сторони, без вашого профілю. Попросіть у листі, якщо хочете видалити й їх.",
                 "Місця, які ви додали на мапу, лишаються без вашого імені, бо ними користуються інші.",
-                "Скарги на порушення правил: до 90 днів після розгляду. Резервні копії сервера: до 30 днів.",
+                "Скарги на порушення правил: до 90 днів після розгляду. Резервні копії: до 30 днів.",
             ]),
         ]),
     },
