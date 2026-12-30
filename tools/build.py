@@ -1348,13 +1348,17 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("What the app stores", [
             "Only what you enter: your machines (name, model, icon, colour, tank size and fuel use), run times, service schedules and service history, refuels, costs and notes, what to buy for a service (brand, part number, price), photos you add, and your settings.",
-            "Photos are optional. The app gets only the photo you take or pick yourself, and keeps a copy of it on your phone. If your camera saves location in photos, that location may stay inside the copy; we don’t read or receive it.",
+            "Photos are optional. The app gets only the photo you take or pick yourself, and keeps a copy of it on your phone. The copy is saved without hidden photo data such as the place it was taken or the phone model (since version 1.3).",
             "This data is stored on your phone. We have no server for this app and don’t receive your data.",
             "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
         ]),
         ("Backups", [
             "If Google Backup is turned on in your phone’s settings, Android saves a copy of the app’s data to your Google account and can move it to a new phone. This is managed by Android and Google, not by us, and you can turn it off in the phone’s settings.",
             "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file also contains the photos you added; the clipboard copy does not. The file goes only where you send it.",
+        ]),
+        ("Reports and QR stickers", [
+            "PDF and Excel reports and stickers are made on your phone. A file goes only where you send it, and you choose whether a report shows costs.",
+            "The QR code on a sticker holds only a random machine code, without the name or any other data. The scanner in the app reads it on the phone, without the internet; camera images are not saved or sent. The machine opens only on a phone that has it in the app.",
         ]),
         ("Ads", [
             "The free version shows ads from Google AdMob in the machine list, below the run history and at the end of the statistics. Pro has no ads.",
@@ -1365,7 +1369,7 @@ APP_LEGAL["motohodyny-privacy"] = {
             "We don’t sell your data and don’t use separate analytics services.",
         ]),
         ("Permissions", [
-            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders. Internet and advertising ID: only for ads. The app doesn’t ask for access to your camera or gallery: photos are taken in your phone’s camera app and picked in the system photo picker.",
+            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders. Internet and advertising ID: only for ads. Camera: to scan stickers and take photos, asked only when you first use it. The app doesn’t ask for access to your gallery: you pick a photo in the system photo picker.",
         ]),
         ("Deleting your data", [
             "Delete a machine in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. You can also delete a single run, cost or photo; the app’s copy of a photo is erased from the phone the next time the app starts. The original in your gallery stays. Copies in your Google backup or in files you saved are deleted from there by you.",
@@ -1383,13 +1387,17 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("Що зберігає застосунок", [
             "Лише те, що ви вводите самі: ваша техніка (назва, модель, іконка, колір, об’єм бака й витрата пального), час роботи, регламенти й історія обслуговування, заправки, витрати та примітки, що купувати для обслуговування (марка, артикул, ціна), додані вами фото, а також налаштування.",
-            "Фото додавати необов’язково. Застосунок отримує лише те фото, яке ви самі зняли чи вибрали, і зберігає його копію на телефоні. Якщо камера записує у фото місце зйомки, воно може лишитися всередині копії; ми його не читаємо й не отримуємо.",
+            "Фото додавати необов’язково. Застосунок отримує лише те фото, яке ви самі зняли чи вибрали, і зберігає його копію на телефоні. Копія зберігається без прихованих даних знімка, як-от місце зйомки чи модель телефона (починаючи з версії 1.3).",
             "Ці дані зберігаються на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
             "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
         ]),
         ("Резервні копії", [
             "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
             "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. У файлі є й додані вами фото, а в копії для буфера обміну їх немає. Файл потрапляє лише туди, куди ви його надішлете.",
+        ]),
+        ("Звіти й QR-наклейки", [
+            "Звіти PDF та Excel і наклейки створюються на вашому телефоні. Файл потрапляє лише туди, куди ви його надішлете, а чи показувати у звіті витрати, вирішуєте ви.",
+            "QR-код на наклейці містить лише випадковий код техніки, без назви та інших даних. Його читає сканер у застосунку, на самому телефоні й без інтернету; зображення з камери не зберігаються й нікуди не надсилаються. Техніка відкриється лише на телефоні, де вона є в застосунку.",
         ]),
         ("Реклама", [
             "У безкоштовній версії є реклама Google AdMob: у списку техніки, під історією запусків і в кінці статистики. У Pro реклами немає.",
@@ -1400,7 +1408,7 @@ APP_LEGAL["motohodyny-privacy"] = {
             "Ми не продаємо ваші дані й не використовуємо окремих сервісів аналітики.",
         ]),
         ("Дозволи", [
-            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами. Доступу до камери чи галереї застосунок не просить: фото знімає камера телефона, а вибираєте ви його в системному вікні.",
+            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами. Камера — щоб сканувати наклейки й знімати фото; дозвіл запитується, лише коли ви вперше цим скористаєтеся. Доступу до галереї застосунок не просить: фото ви вибираєте в системному вікні.",
         ]),
         ("Як видалити дані", [
             "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Можна видалити й окремий запуск, витрату чи фото; копія фото в застосунку зникає з телефона під час наступного запуску застосунку. Оригінал у вашій галереї лишається. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
