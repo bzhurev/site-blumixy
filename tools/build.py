@@ -1057,7 +1057,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
-APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 29), "motohodyny-terms": date(2026, 12, 29)}  # per-page dates; others use APP_LEGAL_DATE
+APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 30), "motohodyny-terms": date(2026, 12, 29)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1347,27 +1347,28 @@ APP_LEGAL["motohodyny-privacy"] = {
             f"Engine Hours (“Мотогодини”) is an Android app made by blumixy for tracking the run hours of machines and service reminders. Questions: {APP_EMAIL}.",
         ]),
         ("What the app stores", [
-            "Only what you enter: your machines (name, icon, colour), run times, service schedules and service history, and your settings.",
+            "Only what you enter: your machines (name, model, icon, colour, tank size and fuel use), run times, service schedules and service history, refuels, costs and notes, what to buy for a service (brand, part number, price), photos you add, and your settings.",
+            "Photos are optional. The app gets only the photo you take or pick yourself, and keeps a copy of it on your phone. If your camera saves location in photos, that location may stay inside the copy; we don’t read or receive it.",
             "This data is stored on your phone. We have no server for this app and don’t receive your data.",
             "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
         ]),
         ("Backups", [
             "If Google Backup is turned on in your phone’s settings, Android saves a copy of the app’s data to your Google account and can move it to a new phone. This is managed by Android and Google, not by us, and you can turn it off in the phone’s settings.",
-            "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file goes only where you send it.",
+            "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file also contains the photos you added; the clipboard copy does not. The file goes only where you send it.",
         ]),
         ("Ads", [
-            "The free version shows ads from Google AdMob in the machine list and below the run history. Pro has no ads.",
-            "To show ads, limit repeats and prevent fraud, Google may process your device’s advertising ID, network address, approximate location based on it, device data and how you interact with ads. We don’t send Google your machines, run times or service history for advertising. More: https://policies.google.com/technologies/partner-sites",
+            "The free version shows ads from Google AdMob in the machine list, below the run history and at the end of the statistics. Pro has no ads.",
+            "To show ads, limit repeats and prevent fraud, Google may process your device’s advertising ID, network address, approximate location based on it, device data and how you interact with ads. We don’t send Google your machines, run times, service history, costs or photos for advertising. More: https://policies.google.com/technologies/partner-sites",
             "Where the law requires it, the app asks for your choice before loading ads, and you can change it in Settings → Ad settings. You can reset or delete the advertising ID in your phone’s settings.",
         ]),
         ("What we don’t do", [
             "We don’t sell your data and don’t use separate analytics services.",
         ]),
         ("Permissions", [
-            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders. Internet and advertising ID: only for ads.",
+            "Notifications: to show the running timer and remind you about service. Run at startup: to restore scheduled reminders after the phone restarts. Vibration: for reminders. Internet and advertising ID: only for ads. The app doesn’t ask for access to your camera or gallery: photos are taken in your phone’s camera app and picked in the system photo picker.",
         ]),
         ("Deleting your data", [
-            "Delete a machine in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. Copies in your Google backup or in files you saved are deleted from there by you.",
+            "Delete a machine in the app to remove it and all its history, or uninstall the app to remove all its data from the phone. You can also delete a single run, cost or photo; the app’s copy of a photo is erased from the phone the next time the app starts. The original in your gallery stays. Copies in your Google backup or in files you saved are deleted from there by you.",
         ]),
         ("Children", [
             "Engine Hours is not intended for children under 13.",
@@ -1381,27 +1382,28 @@ APP_LEGAL["motohodyny-privacy"] = {
             f"«Мотогодини» (Engine Hours) — застосунок для Android від blumixy для обліку мотогодин техніки й нагадувань про обслуговування. Питання: {APP_EMAIL}.",
         ]),
         ("Що зберігає застосунок", [
-            "Лише те, що ви вводите самі: ваша техніка (назва, іконка, колір), час роботи, регламенти й історію обслуговування, а також налаштування.",
+            "Лише те, що ви вводите самі: ваша техніка (назва, модель, іконка, колір, об’єм бака й витрата пального), час роботи, регламенти й історія обслуговування, заправки, витрати та примітки, що купувати для обслуговування (марка, артикул, ціна), додані вами фото, а також налаштування.",
+            "Фото додавати необов’язково. Застосунок отримує лише те фото, яке ви самі зняли чи вибрали, і зберігає його копію на телефоні. Якщо камера записує у фото місце зйомки, воно може лишитися всередині копії; ми його не читаємо й не отримуємо.",
             "Ці дані зберігаються на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
             "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
         ]),
         ("Резервні копії", [
             "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
-            "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. Файл потрапляє лише туди, куди ви його надішлете.",
+            "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. У файлі є й додані вами фото, а в копії для буфера обміну їх немає. Файл потрапляє лише туди, куди ви його надішлете.",
         ]),
         ("Реклама", [
-            "У безкоштовній версії є реклама Google AdMob: у списку техніки та під історією запусків. У Pro реклами немає.",
-            "Щоб показувати рекламу, обмежувати повтори й запобігати шахрайству, Google може обробляти рекламний ідентифікатор телефона, мережеву адресу, приблизне місце за нею, дані про пристрій і вашу взаємодію з рекламою. Ми не передаємо Google для реклами вашу техніку, час роботи чи історію обслуговування. Докладніше: https://policies.google.com/technologies/partner-sites",
+            "У безкоштовній версії є реклама Google AdMob: у списку техніки, під історією запусків і в кінці статистики. У Pro реклами немає.",
+            "Щоб показувати рекламу, обмежувати повтори й запобігати шахрайству, Google може обробляти рекламний ідентифікатор телефона, мережеву адресу, приблизне місце за нею, дані про пристрій і вашу взаємодію з рекламою. Ми не передаємо Google для реклами вашу техніку, час роботи, історію обслуговування, витрати чи фото. Докладніше: https://policies.google.com/technologies/partner-sites",
             "Там, де цього вимагає закон, застосунок питає ваш вибір до завантаження реклами. Змінити його можна в «Налаштування» → «Налаштування реклами». Скинути або видалити рекламний ідентифікатор можна в налаштуваннях телефона.",
         ]),
         ("Чого ми не робимо", [
             "Ми не продаємо ваші дані й не використовуємо окремих сервісів аналітики.",
         ]),
         ("Дозволи", [
-            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами.",
+            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами. Доступу до камери чи галереї застосунок не просить: фото знімає камера телефона, а вибираєте ви його в системному вікні.",
         ]),
         ("Як видалити дані", [
-            "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
+            "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Можна видалити й окремий запуск, витрату чи фото; копія фото в застосунку зникає з телефона під час наступного запуску застосунку. Оригінал у вашій галереї лишається. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
         ]),
         ("Діти", [
             "«Мотогодини» не призначені для дітей до 13 років.",
