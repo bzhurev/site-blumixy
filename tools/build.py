@@ -20,7 +20,7 @@ EMAIL = "contact@blumixy.store"          # forwarded to Gmail via Cloudflare Ema
 WEB3FORMS_KEY = "c2de1fe6-12b3-4023-84d3-6e3cdd3d26c8"                     # Web3Forms access key; submissions go to the email it was created for. Empty = forms fall back to email links
 BING_VERIFY = "66F88F1686AAF6DE5A6E77250C82DC7F"  # Bing Webmaster Tools meta tag
 CF_BEACON = "a2aeabb7cbf24a51815b19be0e10a6eb"  # Cloudflare Web Analytics token
-BUILD_DATE = date(2026, 12, 27)     # last site update: sitemap and footer year
+BUILD_DATE = date(2026, 12, 30)     # last site update: sitemap and footer year
 LEGAL_DATES = {"privacy": date(2026, 11, 30), "terms": date(2026, 12, 23)}  # change when the text changes
 
 # ---- Shop settings. Fill in the links after each listing is published; empty ones are hidden.
@@ -1057,7 +1057,7 @@ LEGAL = {
 # ---------- Застосунок «Рецепти»: політика конфіденційності і видалення акаунта (для Google Play) ----------
 APP_EMAIL = "support@blumixy.store"
 APP_LEGAL_DATE = date(2026, 12, 22)
-APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 23), "motohodyny-privacy": date(2026, 12, 30), "motohodyny-terms": date(2026, 12, 29)}  # per-page dates; others use APP_LEGAL_DATE
+APP_LEGAL_DATES = {"retsepty-privacy": date(2026, 12, 30), "motohodyny-privacy": date(2026, 12, 30), "motohodyny-terms": date(2026, 12, 30)}  # per-page dates; others use APP_LEGAL_DATE
 APP_LEGAL = {
     "retsepty-privacy": {
         "en": ("Retsepty privacy policy", "What data the Retsepty recipe app collects, why, who processes it, and how to delete it.", [
@@ -1071,6 +1071,10 @@ APP_LEGAL = {
                 "Technical data: request time and the network address your phone connects from, kept in server logs used only to fix errors. For up to a day the server also counts, in memory only, new accounts and wrong codes from one network address, to stop abuse.",
                 "Reports: if you report a recipe, we get the reason, your comment and a copy of that recipe. We use them only to review the report and improve recipes.",
                 "On your phone the app keeps a copy of your recipes, covers and shopping list so they work without internet, plus your settings.",
+            ]),
+            ("Dish statistics", [
+                "To extend our ready-made recipe collection, we count which dishes are added and cooked most often. The count holds only the dish name and two numbers: how many families have it and how many times it was cooked. We see a name only if at least three families have that dish. It has no names of people, recipe texts, notes or photos.",
+                "We don’t publish your recipes or show them to other families. We write the recipes in the ready-made collection ourselves.",
             ]),
             ("Who processes it", [
                 "Our server stores your recipes, photos and lists. Traffic goes over an encrypted connection through Cloudflare.",
@@ -1116,6 +1120,10 @@ APP_LEGAL = {
                 "Технічні дані: час запиту і мережева адреса, з якої підключається телефон, — у журналах сервера лише для пошуку помилок. Щоб зупинити зловживання, сервер також до доби рахує, лише в пам’яті, нові акаунти й неправильні коди з однієї мережевої адреси.",
                 "Скарги: якщо ви скаржитеся на рецепт, ми отримуємо причину, ваш коментар і копію цього рецепта. Використовуємо їх лише щоб розглянути скаргу і покращити рецепти.",
                 "На телефоні застосунок зберігає копію рецептів, обкладинок і списку покупок, щоб вони працювали без інтернету, та ваші налаштування.",
+            ]),
+            ("Статистика страв", [
+                "Щоб доповнювати готову добірку рецептів, ми рахуємо, які страви додають і готують найчастіше. У підрахунку є лише назва страви та дві кількості: у скількох сімей вона є і скільки разів її готували. Назву ми бачимо, тільки якщо страва є щонайменше у трьох сімей. Імен, текстів ваших рецептів, нотаток і фото в статистиці немає.",
+                "Ваші рецепти ми не публікуємо й не показуємо іншим сім’ям. Рецепти готової добірки ми пишемо самі.",
             ]),
             ("Хто обробляє дані", [
                 "Наш сервер зберігає рецепти, фото і списки. Дані передаються зашифрованим з’єднанням через Cloudflare.",
@@ -1395,9 +1403,9 @@ APP_LEGAL["motohodyny-privacy"] = {
             "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
             "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. У файлі є й додані вами фото, а в копії для буфера обміну їх немає. Файл потрапляє лише туди, куди ви його надішлете.",
         ]),
-        ("Звіти й QR-наклейки", [
-            "Звіти PDF та Excel і наклейки створюються на вашому телефоні. Файл потрапляє лише туди, куди ви його надішлете, а чи показувати у звіті витрати, вирішуєте ви.",
-            "QR-код на наклейці містить лише випадковий код техніки, без назви та інших даних. Його читає сканер у застосунку, на самому телефоні й без інтернету; зображення з камери не зберігаються й нікуди не надсилаються. Техніка відкриється лише на телефоні, де вона є в застосунку.",
+        ("Звіти й QR-наліпки", [
+            "Звіти PDF та Excel і наліпки створюються на вашому телефоні. Файл потрапляє лише туди, куди ви його надішлете, а чи показувати у звіті витрати, вирішуєте ви.",
+            "QR-код на наліпці містить лише випадковий код техніки, без назви та інших даних. Його читає сканер у застосунку, на самому телефоні й без інтернету; зображення з камери не зберігаються й нікуди не надсилаються. Техніка відкриється лише на телефоні, де вона є в застосунку.",
         ]),
         ("Реклама", [
             "У безкоштовній версії є реклама Google AdMob: у списку техніки, під історією запусків і в кінці статистики. У Pro реклами немає.",
@@ -1408,7 +1416,7 @@ APP_LEGAL["motohodyny-privacy"] = {
             "Ми не продаємо ваші дані й не використовуємо окремих сервісів аналітики.",
         ]),
         ("Дозволи", [
-            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами. Камера — щоб сканувати наклейки й знімати фото; дозвіл запитується, лише коли ви вперше цим скористаєтеся. Доступу до галереї застосунок не просить: фото ви вибираєте в системному вікні.",
+            "Сповіщення — щоб показувати таймер роботи й нагадувати про обслуговування. Запуск після увімкнення телефона — щоб відновити заплановані нагадування після перезавантаження. Вібрація — для нагадувань. Інтернет і рекламний ідентифікатор — лише для реклами. Камера — щоб сканувати наліпки й знімати фото; дозвіл запитується, лише коли ви вперше цим скористаєтеся. Доступу до галереї застосунок не просить: фото ви вибираєте в системному вікні.",
         ]),
         ("Як видалити дані", [
             "Видаліть техніку в застосунку, щоб прибрати її разом з усією історією, або видаліть застосунок, щоб стерти всі його дані з телефона. Можна видалити й окремий запуск, витрату чи фото; копія фото в застосунку зникає з телефона під час наступного запуску застосунку. Оригінал у вашій галереї лишається. Копії у вашому Google-акаунті чи у збережених файлах ви видаляєте там самі.",
@@ -1441,7 +1449,7 @@ APP_LEGAL["motohodyny-terms"] = {
         ]),
         ("Using the app", [
             "You may use the app for your own needs and at work, and add any number of machines.",
-            "The free version is supported by ads. Pro is a one-time purchase through Google Play that removes them; the price is shown before you buy.",
+            "The free version is supported by ads. Pro is a one-time purchase through Google Play, not a subscription. It removes the ads and adds PDF and Excel reports, fuel and cost tracking, a maintenance card with part number, price and photo, and QR stickers; the price is shown before you buy.",
             "Please don’t resell the app, pass it off as your own or publish modified copies of it.",
         ]),
         ("Responsibility", [
@@ -1469,7 +1477,7 @@ APP_LEGAL["motohodyny-terms"] = {
         ]),
         ("Користування застосунком", [
             "Застосунком можна користуватися для власних потреб і на роботі. Можна додати будь-яку кількість техніки.",
-            "Безкоштовна версія містить рекламу. Pro — разова покупка через Google Play, яка її прибирає; ціну видно до оплати.",
+            "Безкоштовна версія містить рекламу. Pro — разова покупка через Google Play, не підписка. Вона прибирає рекламу й додає звіти PDF та Excel, облік пального й витрат, картку ТО з артикулом, ціною та фото і QR-наліпки; ціну видно до оплати.",
             "Просимо не перепродавати застосунок, не видавати його за свій і не поширювати змінені копії.",
         ]),
         ("Відповідальність", [
