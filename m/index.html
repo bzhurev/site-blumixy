@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Мотогодини</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14120f;color:#f5efe6;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{padding:32px 24px;max-width:420px}
+img{border-radius:22px}
+h1{font-size:26px;margin:20px 0 8px}
+p{color:#b8ada0;margin:0 0 24px}
+a.b{display:block;padding:16px;border-radius:16px;background:#ff8c1a;color:#241300;font-weight:700;text-decoration:none}
+a.s{display:inline-block;margin-top:20px;color:#ffb765}
+</style>
+</head>
+<body>
+<main>
+<img src="/assets/apps/motohodyny-icon-192.png" alt="" width="96" height="96">
+<h1 id="h">Наклейка «Мотогодин»</h1>
+<p id="p">Ця техніка відкривається в застосунку «Мотогодини» на Android.</p>
+<a class="b" id="b" href="/uk/motohodyny/">Відкрити в застосунку</a>
+<a class="s" id="s" href="/uk/motohodyny/">Про застосунок</a>
+</main>
+<script>
+var T = {
+  en: ["Engine Hours sticker", "This machine opens in the Engine Hours app on Android.", "Open in the app", "About the app"],
+  pl: ["Naklejka Motogodziny", "Ta maszyna otwiera się w aplikacji Motogodziny na Androidzie.", "Otwórz w aplikacji", "O aplikacji"],
+  de: ["Betriebsstunden-Aufkleber", "Diese Maschine öffnet sich in der Android-App Betriebsstunden.", "In der App öffnen", "Über die App"]
+};
+var l = (navigator.language || "uk").slice(0, 2), t = T[l] || (l === "uk" || l === "ru" ? null : T.en);
+function $(i) { return document.getElementById(i); }
+if (t) {
+  document.documentElement.lang = T[l] ? l : "en";
+  $("h").textContent = t[0]; $("p").textContent = t[1]; $("b").textContent = t[2]; $("s").textContent = t[3];
+  $("s").href = "/motohodyny/";
+}
+var c = location.hash.slice(1);
+if (/^[a-z0-9]{6,20}$/.test(c) && /Android/i.test(navigator.userAgent)) {
+  $("b").href = "intent://m/" + c + "#Intent;scheme=motohodyny;package=ua.bzhurev.generator_hours;end";
+} else {
+  $("b").style.display = "none";
+}
+</script>
+</body>
+</html>

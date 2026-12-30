@@ -1348,13 +1348,17 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("What the app stores", [
             "Only what you enter: your machines (name, model, icon, colour, tank size and fuel use), run times, service schedules and service history, refuels, costs and notes, what to buy for a service (brand, part number, price), photos you add, and your settings.",
-            "Photos are optional. The app gets only the photo you take or pick yourself, and keeps a copy of it on your phone. If your camera saves location in photos, that location may stay inside the copy; we don’t read or receive it.",
+            "Photos are optional. The app gets only the photo you take or pick yourself, and keeps a copy of it on your phone. The copy is saved without hidden photo data such as the place it was taken or the phone model (since version 1.3).",
             "This data is stored on your phone. We have no server for this app and don’t receive your data.",
             "We don’t ask for your name, email, phone number or location, and there is no sign-up.",
         ]),
         ("Backups", [
             "If Google Backup is turned on in your phone’s settings, Android saves a copy of the app’s data to your Google account and can move it to a new phone. This is managed by Android and Google, not by us, and you can turn it off in the phone’s settings.",
             "You can also save a backup file yourself and send it wherever you choose (for example, Google Drive, Telegram or email) through the Share menu, or copy it to the clipboard. The file also contains the photos you added; the clipboard copy does not. The file goes only where you send it.",
+        ]),
+        ("Reports and QR stickers", [
+            "PDF and Excel reports and stickers are made on your phone. A file goes only where you send it, and you choose whether a report shows costs.",
+            "The QR code on a sticker holds a link to our site with a random machine code, without the name or any other data. The code comes after the # sign, so the browser doesn’t send it to our site, and the page has no analytics. The machine opens only on a phone that has it in the app.",
         ]),
         ("Ads", [
             "The free version shows ads from Google AdMob in the machine list, below the run history and at the end of the statistics. Pro has no ads.",
@@ -1383,13 +1387,17 @@ APP_LEGAL["motohodyny-privacy"] = {
         ]),
         ("Що зберігає застосунок", [
             "Лише те, що ви вводите самі: ваша техніка (назва, модель, іконка, колір, об’єм бака й витрата пального), час роботи, регламенти й історія обслуговування, заправки, витрати та примітки, що купувати для обслуговування (марка, артикул, ціна), додані вами фото, а також налаштування.",
-            "Фото додавати необов’язково. Застосунок отримує лише те фото, яке ви самі зняли чи вибрали, і зберігає його копію на телефоні. Якщо камера записує у фото місце зйомки, воно може лишитися всередині копії; ми його не читаємо й не отримуємо.",
+            "Фото додавати необов’язково. Застосунок отримує лише те фото, яке ви самі зняли чи вибрали, і зберігає його копію на телефоні. Копія зберігається без прихованих даних знімка, як-от місце зйомки чи модель телефона (починаючи з версії 1.3).",
             "Ці дані зберігаються на вашому телефоні. Сервера для цього застосунку в нас немає, і ваші дані до нас не потрапляють.",
             "Ми не просимо ім’я, email, телефон чи геолокацію, реєстрації немає.",
         ]),
         ("Резервні копії", [
             "Якщо в налаштуваннях телефона увімкнено «Резервне копіювання Google», Android зберігає копію даних застосунку у вашому Google-акаунті й може перенести її на новий телефон. Цим керують Android і Google, а не ми, і вимкнути це можна в налаштуваннях телефона.",
             "Ви також можете самі зберегти файл резервної копії й надіслати його куди захочете (наприклад, на Google Диск, у Telegram чи на пошту) через меню «Поділитися» або скопіювати в буфер обміну. У файлі є й додані вами фото, а в копії для буфера обміну їх немає. Файл потрапляє лише туди, куди ви його надішлете.",
+        ]),
+        ("Звіти й QR-наклейки", [
+            "Звіти PDF та Excel і наклейки створюються на вашому телефоні. Файл потрапляє лише туди, куди ви його надішлете, а чи показувати у звіті витрати, вирішуєте ви.",
+            "QR-код на наклейці містить посилання на наш сайт із випадковим кодом техніки, без назви та інших даних. Код стоїть після знака #, тож браузер не надсилає його на сайт, а аналітики на цій сторінці немає. Техніка відкриється лише на телефоні, де вона є в застосунку.",
         ]),
         ("Реклама", [
             "У безкоштовній версії є реклама Google AdMob: у списку техніки, під історією запусків і в кінці статистики. У Pro реклами немає.",
@@ -1649,6 +1657,71 @@ def sitemap() -> str:
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(out) + "\n</urlset>\n")
 
 
+# ---------- QR-наклейки «Мотогодин»: https://blumixy.store/m/#код ----------
+# Відбиток ключа, яким підписано APK. Після публікації в Google Play додати сюди ще відбиток
+# із Play Console (App integrity → App signing), інакше версія з магазину не відкриватиме посилання сама.
+MOTO_CERTS = ["ED:85:1B:C9:A1:9B:13:72:B3:B8:85:C6:1B:ED:8B:81:40:CD:05:FE:79:6D:0F:88:C4:93:57:4D:FC:C4:35:FB"]
+
+
+def app_links() -> str:
+    return json.dumps([{"relation": ["delegate_permission/common.handle_all_urls"],
+                        "target": {"namespace": "android_app", "package_name": "ua.bzhurev.generator_hours",
+                                   "sha256_cert_fingerprints": MOTO_CERTS}}], indent=2) + "\n"
+
+
+def moto_link() -> str:
+    """Сторінка для QR, якщо застосунок не перехопив посилання. Без аналітики; код після # на сайт не надходить."""
+    return """<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Мотогодини</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14120f;color:#f5efe6;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{padding:32px 24px;max-width:420px}
+img{border-radius:22px}
+h1{font-size:26px;margin:20px 0 8px}
+p{color:#b8ada0;margin:0 0 24px}
+a.b{display:block;padding:16px;border-radius:16px;background:#ff8c1a;color:#241300;font-weight:700;text-decoration:none}
+a.s{display:inline-block;margin-top:20px;color:#ffb765}
+</style>
+</head>
+<body>
+<main>
+<img src="/assets/apps/motohodyny-icon-192.png" alt="" width="96" height="96">
+<h1 id="h">Наклейка «Мотогодин»</h1>
+<p id="p">Ця техніка відкривається в застосунку «Мотогодини» на Android.</p>
+<a class="b" id="b" href="/uk/motohodyny/">Відкрити в застосунку</a>
+<a class="s" id="s" href="/uk/motohodyny/">Про застосунок</a>
+</main>
+<script>
+var T = {
+  en: ["Engine Hours sticker", "This machine opens in the Engine Hours app on Android.", "Open in the app", "About the app"],
+  pl: ["Naklejka Motogodziny", "Ta maszyna otwiera się w aplikacji Motogodziny na Androidzie.", "Otwórz w aplikacji", "O aplikacji"],
+  de: ["Betriebsstunden-Aufkleber", "Diese Maschine öffnet sich in der Android-App Betriebsstunden.", "In der App öffnen", "Über die App"]
+};
+var l = (navigator.language || "uk").slice(0, 2), t = T[l] || (l === "uk" || l === "ru" ? null : T.en);
+function $(i) { return document.getElementById(i); }
+if (t) {
+  document.documentElement.lang = T[l] ? l : "en";
+  $("h").textContent = t[0]; $("p").textContent = t[1]; $("b").textContent = t[2]; $("s").textContent = t[3];
+  $("s").href = "/motohodyny/";
+}
+var c = location.hash.slice(1);
+if (/^[a-z0-9]{6,20}$/.test(c) && /Android/i.test(navigator.userAgent)) {
+  $("b").href = "intent://m/" + c + "#Intent;scheme=motohodyny;package=ua.bzhurev.generator_hours;end";
+} else {
+  $("b").style.display = "none";
+}
+</script>
+</body>
+</html>
+"""
+
+
 def path_to_file(p: str) -> str:
     p = p.lstrip("/")
     return p + "index.html" if (p == "" or p.endswith("/")) else p
@@ -1670,6 +1743,9 @@ def main() -> None:
     files.update(feeds())
     files["sitemap.xml"] = sitemap()
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n"
+    files["m/index.html"] = moto_link()
+    files[".well-known/assetlinks.json"] = app_links()
+    files[".nojekyll"] = ""  # інакше GitHub Pages не віддає теку .well-known
     files["CNAME"] = DOMAIN.split("//")[1] + "\n"
     for rel, content in files.items():
         f = ROOT / rel
