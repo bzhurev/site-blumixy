@@ -1687,6 +1687,8 @@ def main() -> None:
     files["sitemap.xml"] = sitemap()
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n"
     files["CNAME"] = DOMAIN.split("//")[1] + "\n"
+    # Підтверджує Google, що рекламу в застосунках продаємо ми (AdMob, blumixy.apps@gmail.com). Рядок із кабінету AdMob.
+    files["app-ads.txt"] = "google.com, pub-4094887087630861, DIRECT, f08c47fec0942fa0\n"
     for rel, content in files.items():
         f = ROOT / rel
         f.parent.mkdir(parents=True, exist_ok=True)
